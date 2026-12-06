@@ -1,0 +1,21 @@
+Nama Aplikasi: 
+Nama Kelompok: aKU TeRBaIK oRAnG dIDuNIa
+Anggota:
+   - Adika Ramadhan Putra
+   - Fairuz Khalil Azmi
+   - Naufal Luthfi Abdillah
+
+Program Utama
+I.S.:
+   - Terdapat file data_laundry.txt yang sudah/belum ada isinya
+   - Data transaksi baru yang belum divalidasi serta diolah: Nama pelanggan; nomor telepon; berat cucian; dan opsi layanan berupa: Cuci Kering; Cuci Setrika; dan Express.
+   - Data dan total biaya transaksi baru belum dihitung/ditampilkan.
+F.S.:
+   - Data transaksi yang sudah ada dan transaksi baru yang valid telah diproses
+   - Seluruh data transaksi telah tersimpan ke dalam file data_laundry.txt dan sudah direkap ulang
+   - Data dan total biaya transaksi baru sudah dihitung/ditampilkan.
+
+Kamus Data
+
+Algoritma 
+    Begin
