@@ -52,7 +52,7 @@ Kamus Data
       ID       : string
       Nama     : string
       Telp     : string
-      Layanan  : integer      {1 = Cuci Kering, 2 = Cuci Setrika, 3 = Express}
+      Layanan  : string
       Berat    : real
       Biaya    : real
    >
