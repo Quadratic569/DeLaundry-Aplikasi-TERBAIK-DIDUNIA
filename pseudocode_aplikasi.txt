@@ -1,11 +1,11 @@
-Nama Aplikasi: 
+Nama Aplikasi: APLIKASI LAUNDRY TERBAIK 2026
 Nama Kelompok: aKU TeRBaIK oRAnG dIDuNIa
 Anggota:
    - Adika Ramadhan Putra
    - Fairuz Khalil Azmi
    - Naufal Luthfi Abdillah
 
-Program Utama
+Program Manajemen Laundry
 I.S.:
    - Terdapat file data_laundry.txt yang sudah/belum ada isinya
    - Data transaksi baru yang belum divalidasi serta diolah: Nama pelanggan; nomor telepon; berat cucian; dan opsi layanan berupa: Cuci Kering; Cuci Setrika; dan Express.
@@ -16,6 +16,127 @@ F.S.:
    - Data dan total biaya transaksi baru sudah dihitung/ditampilkan.
 
 Kamus Data
+   // Deklarasi modul
+      procedure Baca_Riwayat_Data (output T : array[1..100] of Transaksi, output n : integer)
+      {Membaca data dari file data_laundry.txt
+      I.S.: File data_laundry.txt belum dibaca, array T kosong.
+      F.S.: Data dari file termuat ke dalam array T dan jumlah data (n) terisi.
+      }
 
-Algoritma 
-    Begin
+      procedure Input_Data (outout T : array[1..100] of Transaksi, outout n : integer)
+      {Menginput data baru dan memperbarui jumlah riwayat transaksi jumlah 
+      I.S.: Array T berisi n data transaksi saat ini.
+      F.S.: Bertambah 1 data transaksi baru yang valid ke dalam array T dan n bertambah 1.
+      }
+
+      procedure Simpan_Data (input T : array[1..100] of Transaksi, input n : integer)
+      {Menyimpan data baru ke dalam file data_laundry.txt
+      I.S.: Array T berisi n buah data transaksi.
+      F.S.: Seluruh data dalam array T tertulis ke dalam file data_laundry.txt.
+      }
+
+      procedure Tampilkan_Riwayat (input T : array[1..100] of Transaksi, input n : integer)
+      {Menampikan Data ke layar
+      I.S.: Array T berisi n buah data transaksi.
+      F.S.: Ditampilkan seluruh transaksi, rekapitulasi, atau filter layanan ke layar.
+      }
+
+      function [Nama2] ([Daftar_Variabel2])
+      {[Deskripsi2]
+      I.S.:
+      F.S.:
+      }
+
+   // Variabel Global
+   Type Data_Transaksi: record <
+      ID       : string
+      Nama     : string
+      Telp     : string
+      Layanan  : integer      {1 = Cuci Kering, 2 = Cuci Setrika, 3 = Express}
+      Berat    : real
+      Biaya    : real
+   >
+
+   // Variabel lokal pada program utama
+      Data           : array[1..100] of Data_Transaksi
+      Jumlah_Riwayat : integer   {Mencatat jumlah riwayat transaksi}
+
+Algoritma Program Utama
+    begin
+      Jumlah_Riwayat ← 0
+      Baca_Riwayat_Data (Data, Jumlah_Riwayat)
+
+      repeat
+         write (layar) "=== APLIKASI LAUNDRY ==="
+         write (layar) "1. Input Transaksi"
+         write (layar) "2. Cetak Data Laundry"
+         write (layar) "3. Keluar"
+         read(keyboard) pilihan
+
+         if pilihan = 1 then
+            Input_Data (daftarLaundry, jmlTransaksi)
+            Simpan_Data (daftarLaundry, jmlTransaksi)
+         else if pilihan = 2 then
+            Tampilkan_Riwayat (daftarLaundry, jmlTransaksi)
+         else if pilihan != 3 then
+            write (layar) "Opsi tersebut tidak tersedia\n"
+         endif
+      until pilihan = 3
+    end
+
+Body Modul Baca_Riwayat_Data
+   procedure Baca_Riwayat_Data (output T : array[1..100] of Transaksi, output n : integer)
+   {Membaca data dari file data_laundry.txt
+   I.S.: File data_laundry.txt belum dibaca, array T kosong.
+   F.S.: Data dari file termuat ke dalam array T dan jumlah data (n) terisi.
+   }
+
+   Kamus Data
+
+   Algoritma
+      begin
+         ...
+      end procedure
+
+Body Modul Input_Data
+   procedure Input_Data (outout T : array[1..100] of Transaksi, outout n : integer)
+   {Menginput data baru dan memperbarui jumlah riwayat transaksi jumlah 
+   I.S.: Array T berisi n data transaksi saat ini.
+   F.S.: Bertambah 1 data transaksi baru yang valid ke dalam array T dan n bertambah 1.
+   }
+
+   Kamus Data
+
+   Algoritma
+      begin
+         ...
+      end procedure
+
+Body Modul Simpan_Data
+   procedure Simpan_Data (input T : array[1..100] of Transaksi, input n : integer)
+   {Menyimpan data baru ke dalam file data_laundry.txt
+   I.S.: Array T berisi n buah data transaksi.
+   F.S.: Seluruh data dalam array T tertulis ke dalam file data_laundry.txt.
+   }
+
+   Kamus Data
+
+   Algoritma
+      begin
+         ...
+      end procedure
+
+Body Modul [Nama2]
+   function [Nama2] ([Daftar_Variabel2])
+   {[Deskripsi2]
+   I.S.:
+   F.S.:
+   }
+
+   Kamus Data
+
+   Algoritma
+      begin
+         ...
+         → 
+      end function
