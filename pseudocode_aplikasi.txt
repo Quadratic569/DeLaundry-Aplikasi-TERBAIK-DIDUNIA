@@ -18,30 +18,35 @@ F.S.:
 Kamus Data
    // Deklarasi modul
       procedure Baca_Riwayat_Data (output T : array[1..100] of Transaksi, output n : integer)
+      {Penanggung Jawab : Fairuz Khalil Azmi}
       {Membaca data dari file data_laundry.txt
       I.S.: File data_laundry.txt belum dibaca, array T kosong.
       F.S.: Data dari file termuat ke dalam array T dan jumlah data (n) terisi.
       }
 
       procedure Input_Data (outout T : array[1..100] of Transaksi, outout n : integer)
+      {Penanggung Jawab : Fairuz Khalil Azmi}
       {Menginput data baru dan memperbarui jumlah riwayat transaksi jumlah 
       I.S.: Array T berisi n data transaksi saat ini.
       F.S.: Bertambah 1 data transaksi baru yang valid ke dalam array T dan n bertambah 1.
       }
 
       procedure Simpan_Data (input T : array[1..100] of Transaksi, input n : integer)
+      {Penanggung Jawab :}
       {Menyimpan data baru ke dalam file data_laundry.txt
       I.S.: Array T berisi n buah data transaksi.
       F.S.: Seluruh data dalam array T tertulis ke dalam file data_laundry.txt.
       }
 
       procedure Tampilkan_Riwayat (input T : array[1..100] of Transaksi, input n : integer)
+      {Penanggung Jawab :}
       {Menampikan Data ke layar
       I.S.: Array T berisi n buah data transaksi.
       F.S.: Ditampilkan seluruh transaksi, rekapitulasi, atau filter layanan ke layar.
       }
 
-      function [Nama2] ([Daftar_Variabel2])
+      function [Nama2] ([Daftar_Variabel2]) → tipe parameter
+      {Penanggung Jawab :}
       {[Deskripsi2]
       I.S.:
       F.S.:
@@ -86,20 +91,29 @@ Algoritma Program Utama
 
 Body Modul Baca_Riwayat_Data
    procedure Baca_Riwayat_Data (output T : array[1..100] of Transaksi, output n : integer)
+   {Penanggung Jawab : Fairuz Khalil Azmi}
    {Membaca data dari file data_laundry.txt
    I.S.: File data_laundry.txt belum dibaca, array T kosong.
    F.S.: Data dari file termuat ke dalam array T dan jumlah data (n) terisi.
    }
 
    Kamus Data
+      temp : Data_Transaksi
 
    Algoritma
       begin
-         ...
+         n ← 0
+         read (data_laundry.txt) temp
+         while (NOT EOF(data_laundry.txt)) do
+            n ← n + 1 
+            T[n] ← temp
+            read (data_laundry.txt) temp
+         endwhile
       end procedure
 
 Body Modul Input_Data
    procedure Input_Data (outout T : array[1..100] of Transaksi, outout n : integer)
+   {Penanggung Jawab :}
    {Menginput data baru dan memperbarui jumlah riwayat transaksi jumlah 
    I.S.: Array T berisi n data transaksi saat ini.
    F.S.: Bertambah 1 data transaksi baru yang valid ke dalam array T dan n bertambah 1.
@@ -114,6 +128,7 @@ Body Modul Input_Data
 
 Body Modul Simpan_Data
    procedure Simpan_Data (input T : array[1..100] of Transaksi, input n : integer)
+   {Penanggung Jawab :}
    {Menyimpan data baru ke dalam file data_laundry.txt
    I.S.: Array T berisi n buah data transaksi.
    F.S.: Seluruh data dalam array T tertulis ke dalam file data_laundry.txt.
@@ -128,6 +143,7 @@ Body Modul Simpan_Data
 
 Body Modul [Nama2]
    function [Nama2] ([Daftar_Variabel2])
+   {Penanggung Jawab :}
    {[Deskripsi2]
    I.S.:
    F.S.:
@@ -138,5 +154,5 @@ Body Modul [Nama2]
    Algoritma
       begin
          ...
-         → 
+         →
       end function
