@@ -271,3 +271,21 @@ Algoritma
         endfor
     endif
 EndProcedure
+
+Body Modul Simpan_Data
+   procedure Simpan_Data (input T : array[1..100] of Data_Transaksi, input n : integer)
+   {Penanggung Jawab : Adika Ramadhan Putra}
+   I.S. : Array T berisi n buah data transaksi 
+   F.S. : Seluruh data dalam array T tertulis ke dalam file data_laundry.txt
+
+Kamus Data
+   i : integer
+
+Algoritma
+   begin
+      rewrite("data_laundry.txt")
+      for i ← 1 to n do
+         write("data_laundry.txt", T[i].ID, "|", T[i].Nama, "|", T[i].Telp, "|", T[i].Layanan, "|", T[i].Berat, "|", T[i].Biaya
+      endfor
+      close("data_laundry.txt")
+   EndProcedure
