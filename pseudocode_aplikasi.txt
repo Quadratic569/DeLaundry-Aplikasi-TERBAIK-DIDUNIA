@@ -73,9 +73,9 @@ Algoritma Program Utama
 
       repeat
          write (layar) "=== APLIKASI LAUNDRY ==="
-         write (layar) "1. Input Transaksi"
-         write (layar) "2. Cetak Data Laundry"
-         write (layar) "3. Keluar"
+         write (layar) "1. Input Transaksi\n"
+         write (layar) "2. Cetak Data Laundry\n"
+         write (layar) "3. Keluar\n"
          read(keyboard) pilihan
 
          if pilihan = 1 then
