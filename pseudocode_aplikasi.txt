@@ -52,11 +52,11 @@ Kamus Data
       F.S.: Mengembalikan nilai biaya
       }
 
-      function [Nama2] ([Daftar_Variabel2]) → tipe parameter
+      function Bikin_ID (input n : integer) → string
       {Penanggung Jawab :}
-      {[Deskripsi2]
-      I.S.:
-      F.S.:
+      {Membuat ID berdasarkan jumlah riwayat transaksi
+      I.S.: tersedia informasi jumlah riwayat transaksi
+      F.S.: ID sudah berhasil dibuat
       }
 
    // Variabel Global
@@ -79,10 +79,12 @@ Algoritma Program Utama
       Baca_Riwayat_Data (Data, Jumlah_Riwayat)
 
       repeat
-         write (layar) "=== APLIKASI LAUNDRY ===\n"
+         write (layar) "=== MENU APLIKASI LAUNDRY ===\n"
          write (layar) "1. Input Transaksi\n"
          write (layar) "2. Cetak Data Laundry\n"
          write (layar) "3. Keluar\n"
+
+         write (layar) "Pilih menu : "
          read(keyboard) pilihan
 
          if pilihan = 1 then
@@ -130,31 +132,61 @@ Body Modul Input_Data
       temp     : Data_Transaksi
       Layanan  : integer
       Valid    : boolean
+      Validasi : character
 
    Algoritma
       begin
          repeat
-            Valid ← false
-            write (layar) "=== Pilih Jenis Layanan ===\n"
-            write (layar) "1. Cuci Kering\n"
-            write (layar) "2. Cuci Setrika\n"
-            write (layar) "3. Express\n"
+            write (layar) "Input...\n"
 
-            read (keyboard) Layanan
-            if Layanan >= 1 AND Layanan <= 3 then
-               repeat
-                  write (layar) "Berat pakaian : "
-                  read (keyboard) temp.Berat
-                  if temp.Berat <= 0 then
-                     write (layar) "Berat harus lebih besar dari 0!\n"
-                  endif
-               until temp.Berat > 0
-               temp.Biaya ← Biaya (Layanan, temp.Berat)
-               Valid ← true
-            else
-               write (layar) "Layanan tidak tersedia\n"
-            endif
-         until Valid = true
+            write (layar) "Nama Pelanggan : "
+            read (keyboard) temp.Nama                                      // Nama
+
+            write (layar) "No. Telepon    : "
+            read (keyboard) temp.Telp                                      // Telp
+
+            repeat
+               Valid ← false
+               write (layar) "Pilih Jenis Layanan...\n"
+               write (layar) "1. Cuci Kering\n"
+               write (layar) "2. Cuci Setrika\n"
+               write (layar) "3. Express\n"
+               
+               write (layar) "Pilihan :
+               read (keyboard) Layanan
+               if Layanan >= 1 AND Layanan <= 3 then                       // Layanan
+                  depend on (Jenis_layanan)
+                     1 : temp.Layanan ← "Cuci Kering"
+                     2 : temp.Layanan ← "Cuci Setrika"
+                     3 : temp.Layanan ← "Express"
+                  enddepend
+                  repeat
+                     write (layar) "Berat (kg)     : "
+                     read (keyboard) temp.Berat                            // Berat
+                     if temp.Berat <= 0 then
+                        write (layar) "Berat harus lebih besar dari 0!\n"
+                     endif
+                  until temp.Berat > 0
+                  temp.Biaya ← Biaya (Layanan, temp.Berat)                 // Biaya
+                  write (layar) "Total Biaya    : Rp ", temp.Berat, "\n"
+                  Valid ← true
+               else
+                  write (layar) "Layanan tidak tersedia\n"
+               endif
+
+               temp.ID ← Bikin_ID (n)                                      // ID
+               write (layar) "Total Biaya : ", temp.Biaya, "\n"
+            until Valid = true
+
+            repeat
+               write (layar) "Apakah input sudah sesuai? (Y/N) : "
+               read (keyboard) Validasi
+               if Validasi != 'Y' OR Validasi != 'N'
+                  write (layar) "Hanya menerima jawaban Y (yes) atau N (no)\n"
+            until Validasi = 'Y' OR Validasi = 'N'
+         until Validasi = 'Y'
+
+         T[n + 1] ← temp                                                       // Hasil Final disimpan ke Array baru
       end procedure
 
 Body Modul Simpan_Data
@@ -201,18 +233,19 @@ Body Modul Biaya
          → Hasil
       end function
 
-Body Modul [Nama2]
-   function [Nama2] ([Daftar_Variabel2])
+Body Modul Bikin_ID
+   function Bikin_ID (input n : integer) → string
    {Penanggung Jawab :}
-   {[Deskripsi2]
-   I.S.:
-   F.S.:
+   {Membuat ID berdasarkan jumlah riwayat transaksi
+   I.S.: tersedia informasi jumlah riwayat transaksi
+   F.S.: ID sudah berhasil dibuat
    }
 
    Kamus Data
+      Hasil : character
 
    Algoritma
       begin
-         ...
-         →
+         // Proses membuat ID
+         → Hasil
       end function
