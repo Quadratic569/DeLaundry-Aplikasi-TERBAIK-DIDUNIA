@@ -41,7 +41,7 @@ Kamus Data
       procedure Tampilkan_Riwayat (input T : array[1..100] of Transaksi, input n : integer)
       {Penanggung Jawab : Naufal Luthfi Abdillah}
       {Menampikan Data ke layar
-      I.S.: Array T berisi n buah data transaksi.
+      I.S.: T berisi n data transaksi, n boleh 0
       F.S.: Ditampilkan seluruh transaksi, rekapitulasi, atau filter layanan ke layar.
       }
 
@@ -95,6 +95,9 @@ Algoritma Program Utama
          else if pilihan != 3 then
             write (layar) "Opsi tersebut tidak tersedia\n"
          endif
+
+         write (layar) "tekan enter untuk kembali ke menu"
+         read (keyboard)
       until pilihan = 3
     end
 
@@ -152,9 +155,17 @@ Body Modul Input_Data
                write (layar) "2. Cuci Setrika\n"
                write (layar) "3. Express\n"
                
+               repeat
+                  write (layar) "Berat (kg)     : "
+                  read (keyboard) temp.Berat                               // Berat
+                  if temp.Berat <= 0 then
+                     write (layar) "Berat harus lebih besar dari 0!\n"
+                  endif
+               until temp.Berat > 0
+               
                write (layar) "Pilihan : "
-               read (keyboard) Layanan
-               if Layanan >= 1 AND Layanan <= 3 then                       // Layanan
+               read (keyboard) Layanan                                     // Layanan
+               if Layanan >= 1 AND Layanan <= 3 then
                   depend on (Jenis_layanan)
                      1 : temp.Layanan ← "Cuci Kering"
                      2 : temp.Layanan ← "Cuci Setrika"
@@ -190,19 +201,48 @@ Body Modul Input_Data
       end procedure
 
 Body Modul Simpan_Data
-   procedure Simpan_Data (input T : array[1..100] of Transaksi, input n : integer)
-   {Penanggung Jawab :}
+   procedure Simpan_Data (input T : array[1..100] of Data_Transaksi, input n : integer)
+   {Penanggung Jawab : Adika Ramadhan Putra}
    {Menyimpan data baru ke dalam file data_laundry.txt
-   I.S.: Array T berisi n buah data transaksi.
-   F.S.: Seluruh data dalam array T tertulis ke dalam file data_laundry.txt.
+   I.S. : Array T berisi n buah data transaksi 
+   F.S. : Seluruh data dalam array T tertulis ke dalam file data_laundry.txt
    }
 
-   Kamus Data
+Kamus Data
+   i : integer
 
-   Algoritma
-      begin
-         ...
-      end procedure
+Algoritma
+   begin
+      rewrite(data_laundry.txt)
+      for i ← 1 to n do
+         write (data_laundry.txt) T[i].ID, "|", T[i].Nama, "|", T[i].Telp, "|", T[i].Layanan, "|", T[i].Berat, "|", T[i].Biaya
+      endfor
+      close(data_laundry.txt)
+   end procedure
+
+Body Modul Tampilkan_Riwayat
+   procedure Tampilkan_Riwayat (input T : array[1..100] of Transaksi, input n : integer) -> 
+   {Penanggung Jawab : Naufal Luthfi Abdillah dan Fairuz Khalil Azmi}
+   {Menampikan Data ke layar
+   I.S. : T berisi n data transaksi, n boleh 0
+   F.S. : Seluruh transaksi tampil di layar, data tidak berubah
+   }
+
+Kamus Lokal
+    i : integer
+
+Algoritma
+   begin
+      if n = 0 then
+         write (layar) "Belum ada transaksi\n"
+      else
+            write (layar) "=== LAPORAN LAUNDRY ==="
+            write (layar) "ID    Nama             No. Telepon   Layanan       Berat  Biaya (Rp)"
+         for i ← 1 to n do
+            write (layar) T[i].id, T[i].nama, T[i].telepon, T[i].layanan, T[i].berat, T[i].biaya
+         endfor
+      endif
+   end procedure
 
 Body Modul Biaya
    function Biaya (input Jenis_layanan : integer, input Berat : real) → real
@@ -249,43 +289,3 @@ Body Modul Bikin_ID
          // Proses membuat ID
          → Hasil
       end function
-
-Body Modul Tampilkan_Riwayat
-   procedure Tampilkan_Riwayat (input T : array[1..100] of Transaksi, input n : integer) -> 
-   {Penanggung Jawab : Naufal Luthfi Abdillah}
-   { I.S. : T berisi n data transaksi, n boleh 0 }
-   { F.S. : Seluruh transaksi tampil di layar, data tidak berubah }
-
-Kamus Lokal
-    i : integer
-
-Algoritma
-   begin
-    if n = 0 then
-        output("Belum ada transaksi")
-    else
-         write (layar) "=== LAPORAN LAUNDRY ==="
-         write (layar) "ID    Nama             No. Telepon   Layanan       Berat  Biaya (Rp)"
-        for i ← 1 to n do
-            write (layar) T[i].id, T[i].nama, T[i].telepon, T[i].layanan, T[i].berat, T[i].biaya
-        endfor
-    endif
-EndProcedure
-
-Body Modul Simpan_Data
-   procedure Simpan_Data (input T : array[1..100] of Data_Transaksi, input n : integer)
-   {Penanggung Jawab : Adika Ramadhan Putra}
-   I.S. : Array T berisi n buah data transaksi 
-   F.S. : Seluruh data dalam array T tertulis ke dalam file data_laundry.txt
-
-Kamus Data
-   i : integer
-
-Algoritma
-   begin
-      rewrite("data_laundry.txt")
-      for i ← 1 to n do
-         write("data_laundry.txt", T[i].ID, "|", T[i].Nama, "|", T[i].Telp, "|", T[i].Layanan, "|", T[i].Berat, "|", T[i].Biaya
-      endfor
-      close("data_laundry.txt")
-   EndProcedure
