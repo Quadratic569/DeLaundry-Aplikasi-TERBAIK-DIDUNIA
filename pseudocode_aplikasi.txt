@@ -45,6 +45,13 @@ Kamus Data
       F.S.: Ditampilkan seluruh transaksi, rekapitulasi, atau filter layanan ke layar.
       }
 
+      function Biaya (input Jenis_layanan : integer, input Berat : real) → real
+      {Penanggung Jawab : Fairuz Khalil Azmi}
+      {Menghitung biaya berdasarkan jenis layanan
+      I.S.: Terdapat data mentah berat pakaian dan jenis layanan 
+      F.S.: Mengembalikan nilai biaya
+      }
+
       function [Nama2] ([Daftar_Variabel2]) → tipe parameter
       {Penanggung Jawab :}
       {[Deskripsi2]
@@ -72,7 +79,7 @@ Algoritma Program Utama
       Baca_Riwayat_Data (Data, Jumlah_Riwayat)
 
       repeat
-         write (layar) "=== APLIKASI LAUNDRY ==="
+         write (layar) "=== APLIKASI LAUNDRY ===\n"
          write (layar) "1. Input Transaksi\n"
          write (layar) "2. Cetak Data Laundry\n"
          write (layar) "3. Keluar\n"
@@ -120,10 +127,34 @@ Body Modul Input_Data
    }
 
    Kamus Data
+      temp     : Data_Transaksi
+      Layanan  : integer
+      Valid    : boolean
 
    Algoritma
       begin
-         ...
+         repeat
+            Valid ← false
+            write (layar) "=== Pilih Jenis Layanan ===\n"
+            write (layar) "1. Cuci Kering\n"
+            write (layar) "2. Cuci Setrika\n"
+            write (layar) "3. Express\n"
+
+            read (keyboard) Layanan
+            if Layanan >= 1 AND Layanan <= 3 then
+               repeat
+                  write (layar) "Berat pakaian : "
+                  read (keyboard) temp.Berat
+                  if temp.Berat <= 0 then
+                     write (layar) "Berat harus lebih besar dari 0!\n"
+                  endif
+               until temp.Berat > 0
+               temp.Biaya ← Biaya (Layanan, temp.Berat)
+               Valid ← true
+            else
+               write (layar) "Layanan tidak tersedia\n"
+            endif
+         until Valid = true
       end procedure
 
 Body Modul Simpan_Data
@@ -140,6 +171,35 @@ Body Modul Simpan_Data
       begin
          ...
       end procedure
+
+Body Modul Biaya
+   function Biaya (input Jenis_layanan : integer, input Berat : real) → real
+   {Penanggung Jawab : Fairuz Khalil Azmi}
+   {Menghitung biaya berdasarkan jenis layanan
+   I.S.: Terdapat data mentah berat pakaian dan jenis layanan 
+   F.S.: Mengembalikan nilai biaya
+   }
+
+   Kamus Data
+      Tarif    : integer
+      Hasil    : real
+
+   Algoritma
+      begin
+         depend on (Jenis_layanan)
+            1 : Tarif ← 5000           // Cuci Kering
+            2 : Tarif ← 7000           // Cuci Setrika
+            3 : Tarif ← 10000          // Express
+         enddepend
+
+         Hasil ← Berat * Tarif
+
+         if Berat > 5 then             // Diskon
+            Hasil ← Hasil - (Hasil * 10)/100
+         endif
+
+         → Hasil
+      end function
 
 Body Modul [Nama2]
    function [Nama2] ([Daftar_Variabel2])
