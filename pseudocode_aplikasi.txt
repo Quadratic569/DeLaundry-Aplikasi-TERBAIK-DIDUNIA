@@ -39,7 +39,7 @@ Kamus Data
       }
 
       procedure Tampilkan_Riwayat (input T : array[1..100] of Transaksi, input n : integer)
-      {Penanggung Jawab :}
+      {Penanggung Jawab : Naufal Luthfi Abdillah}
       {Menampikan Data ke layar
       I.S.: Array T berisi n buah data transaksi.
       F.S.: Ditampilkan seluruh transaksi, rekapitulasi, atau filter layanan ke layar.
@@ -249,3 +249,25 @@ Body Modul Bikin_ID
          // Proses membuat ID
          → Hasil
       end function
+
+Body Modul Tampilkan_Riwayat
+   procedure Tampilkan_Riwayat (input T : array[1..100] of Transaksi, input n : integer) -> 
+   {Penanggung Jawab : Naufal Luthfi Abdillah}
+   { I.S. : T berisi n data transaksi, n boleh 0 }
+   { F.S. : Seluruh transaksi tampil di layar, data tidak berubah }
+
+Kamus Lokal
+    i : integer
+
+Algoritma
+   begin
+    if n = 0 then
+        output("Belum ada transaksi")
+    else
+         write (layar) "=== LAPORAN LAUNDRY ==="
+         write (layar) "ID    Nama             No. Telepon   Layanan       Berat  Biaya (Rp)"
+        for i ← 1 to n do
+            write (layar) T[i].id, T[i].nama, T[i].telepon, T[i].layanan, T[i].berat, T[i].biaya
+        endfor
+    endif
+EndProcedure
