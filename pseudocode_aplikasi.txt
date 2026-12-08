@@ -152,7 +152,7 @@ Body Modul Input_Data
                write (layar) "2. Cuci Setrika\n"
                write (layar) "3. Express\n"
                
-               write (layar) "Pilihan :
+               write (layar) "Pilihan : "
                read (keyboard) Layanan
                if Layanan >= 1 AND Layanan <= 3 then                       // Layanan
                   depend on (Jenis_layanan)
@@ -168,15 +168,15 @@ Body Modul Input_Data
                      endif
                   until temp.Berat > 0
                   temp.Biaya ← Biaya (Layanan, temp.Berat)                 // Biaya
-                  write (layar) "Total Biaya    : Rp ", temp.Berat, "\n"
                   Valid ← true
                else
                   write (layar) "Layanan tidak tersedia\n"
                endif
-
-               temp.ID ← Bikin_ID (n)                                      // ID
-               write (layar) "Total Biaya : ", temp.Biaya, "\n"
             until Valid = true
+            write (layar) "Total Biaya    : ", temp.Biaya, "\n"
+
+            temp.ID ← Bikin_ID (n)                                         // ID
+            write (layar) "ID Transaksi   : ", temp.ID, "\n"
 
             repeat
                write (layar) "Apakah input sudah sesuai? (Y/N) : "
