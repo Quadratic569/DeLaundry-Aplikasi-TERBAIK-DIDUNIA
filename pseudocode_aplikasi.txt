@@ -80,37 +80,44 @@ Kamus Data
       Data           : array[1..100] of Data_Transaksi
       Jumlah_Riwayat : integer   {Mencatat jumlah riwayat transaksi}
       pilihan        : integer
+      status         : boolean
 
 Algoritma Program Utama
     begin
       Jumlah_Riwayat ← 0
-      Baca_Riwayat_Data (Data, Jumlah_Riwayat)
+      status ← .true.
+      Baca_Riwayat_Data (Data, Jumlah_Riwayat, status)
 
-      repeat
-         write (layar) "=== MENU APLIKASI LAUNDRY ===\n"
-         write (layar) "1. Input Transaksi\n"
-         write (layar) "2. Cetak Data Laundry\n"
-         write (layar) "3. Keluar\n"
+      if status = .true. then
+         repeat
+            write (layar) "=== MENU APLIKASI LAUNDRY ===\n"
+            write (layar) "1. Input Transaksi\n"
+            write (layar) "2. Cetak Data Laundry\n"
+            write (layar) "3. Keluar\n"
+   
+            write (layar) "Pilih menu : "
+            read (keyboard) pilihan
+   
+            if pilihan = 1 then
+               Input_Data (daftarLaundry, jmlTransaksi)
+               Simpan_Data (daftarLaundry, jmlTransaksi)
+            else if pilihan = 2 then
+               Tampilkan_Riwayat (daftarLaundry, jmlTransaksi)
+            else if pilihan != 3 then
+               write (layar) "Opsi tersebut tidak tersedia\n"
+            endif
+   
+            write (layar) "tekan enter untuk kembali ke opsi menu utama"
+            read (keyboard)
+         until pilihan = 3
 
-         write (layar) "Pilih menu : "
-         read(keyboard) pilihan
-
-         if pilihan = 1 then
-            Input_Data (daftarLaundry, jmlTransaksi)
-            Simpan_Data (daftarLaundry, jmlTransaksi)
-         else if pilihan = 2 then
-            Tampilkan_Riwayat (daftarLaundry, jmlTransaksi)
-         else if pilihan != 3 then
-            write (layar) "Opsi tersebut tidak tersedia\n"
-         endif
-
-         write (layar) "tekan enter untuk kembali ke opsi menu utama"
-         read (keyboard)
-      until pilihan = 3
+      else if status = .false. then
+         write (layar) "Maaf, aplikasi mengalami kendala"
+      endif
     end
 
 Body Modul Baca_Riwayat_Data
-   procedure Baca_Riwayat_Data (output T : array[1..100] of Transaksi, output n : integer)
+   procedure Baca_Riwayat_Data (output T : array[1..100] of Transaksi, output n : integer, output valid : boolean)
    {Penanggung Jawab : Fairuz Khalil Azmi}
    {Membaca data dari file data_laundry.txt
    I.S.: File data_laundry.txt belum dibaca, array T kosong.
@@ -118,17 +125,38 @@ Body Modul Baca_Riwayat_Data
    }
 
    Kamus Data
-      temp : Data_Transaksi
+      temp    : Data_Transaksi
+      pilihan : character
 
    Algoritma
       begin
          n ← 0
+         valid ← true
+         pilihan ← '\0'
          read (data_laundry.txt) temp
-         while (NOT EOF(data_laundry.txt)) do
-            n ← n + 1 
-            T[n] ← temp
-            read (data_laundry.txt) temp
-         endwhile
+
+         if {file tidak ada} then
+            write (layar) "error: Gagal membuka file data_laundry\n"
+            repeat
+               write (layar) "ingin membuat file data baru? (Y/N) : "
+               read (keyboard) pilihan
+               if pilihan != 'Y' OR pilihan != 'N'
+                  write (layar) "Hanya menerima jawaban Y (yes) atau N (no)\n"
+            until pilihan = 'Y' OR pilihan = 'N'
+               
+            if pilihan = 'Y' then
+               Buat_File_data_laundry ();
+            else if pilihan = 'N' then
+               valid = false
+            endif
+
+         else if {file ada} then
+            while (NOT EOF(data_laundry.txt)) do
+               n ← n + 1 
+               T[n] ← temp
+               read (data_laundry.txt) temp
+            endwhile
+         endif
       end procedure
 
 Body Modul Input_Data
