@@ -142,7 +142,7 @@ Body Modul Baca_Riwayat_Data
             repeat
                write (layar) "ingin membuat file data baru? (Y/N) : "
                read (keyboard) pilihan
-               if pilihan != 'Y' OR pilihan != 'N'
+               if pilihan != 'Y' AND pilihan != 'N'
                   write (layar) "Hanya menerima jawaban Y (yes) atau N (no)\n"
             until pilihan = 'Y' OR pilihan = 'N'
                
@@ -230,7 +230,7 @@ Body Modul Input_Data
             repeat
                write (layar) "Apakah input sudah sesuai? (Y/N) : "
                read (keyboard) Validasi
-               if Validasi != 'Y' OR Validasi != 'N'
+               if Validasi != 'Y' AND Validasi != 'N'
                   write (layar) "Hanya menerima jawaban Y (yes) atau N (no)\n"
             until Validasi = 'Y' OR Validasi = 'N'
          until Validasi = 'Y'
