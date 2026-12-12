@@ -113,6 +113,8 @@ Algoritma Program Utama
 
       else if status = .false. then
          write (layar) "Maaf, aplikasi mengalami kendala"
+         write (layar) "tekan enter untuk keluar"
+         read (keyboard)
       endif
     end
 
