@@ -112,8 +112,8 @@ Algoritma Program Utama
          until pilihan = 3
 
       else if status = .false. then
-         write (layar) "Maaf, aplikasi mengalami kendala"
-         write (layar) "tekan enter untuk keluar"
+         write (layar) "Maaf, aplikasi mengalami kendala\n"
+         write (layar) "tekan enter untuk keluar\n"
          read (keyboard)
       endif
     end
