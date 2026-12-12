@@ -16,6 +16,16 @@ F.S.:
    - Data dan total biaya transaksi baru sudah dihitung/ditampilkan.
 
 Kamus Data
+   // Variabel Global
+   Type Data_Transaksi: record <
+      ID       : string
+      Nama     : string
+      Telp     : string
+      Layanan  : string
+      Berat    : real
+      Biaya    : real
+   >
+
    // Deklarasi modul
       procedure Baca_Riwayat_Data (output T : array[1..100] of Transaksi, output n : integer)
       {Penanggung Jawab : Fairuz Khalil Azmi}
@@ -45,6 +55,13 @@ Kamus Data
       F.S.: Ditampilkan seluruh transaksi, rekapitulasi, atau filter layanan ke layar.
       }
 
+      procedure Buat_File_data_laundry ();
+      {Penanggung Jawab : Fairuz Khalil Azmi}
+      {Membuat File data_laundry.txt
+      I.S.: File data_laundry.txt belum ada
+      F.S.: File data_laundry.txt sudah ada
+      }
+
       function Biaya (input Jenis_layanan : integer, input Berat : real) → real
       {Penanggung Jawab : Fairuz Khalil Azmi}
       {Menghitung biaya berdasarkan jenis layanan
@@ -58,16 +75,6 @@ Kamus Data
       I.S.: tersedia informasi jumlah riwayat transaksi
       F.S.: ID sudah berhasil dibuat
       }
-
-   // Variabel Global
-   Type Data_Transaksi: record <
-      ID       : string
-      Nama     : string
-      Telp     : string
-      Layanan  : string
-      Berat    : real
-      Biaya    : real
-   >
 
    // Variabel lokal pada program utama
       Data           : array[1..100] of Data_Transaksi
@@ -242,6 +249,22 @@ Algoritma
             write (layar) T[i].id, T[i].nama, T[i].telepon, T[i].layanan, T[i].berat, T[i].biaya
          endfor
       endif
+   end procedure
+
+Body Modul Buat_File_data_laundry
+   procedure Buat_File_data_laundry ();
+   {Penanggung Jawab : Fairuz Khalil Azmi}
+   {Membuat File data_laundry.txt
+   I.S.: File data_laundry.txt belum ada
+   F.S.: File data_laundry.txt sudah ada
+   }
+
+Kamus Lokal
+   -
+
+Algoritma
+   begin
+      // Membuat file baru
    end procedure
 
 Body Modul Biaya
