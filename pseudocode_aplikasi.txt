@@ -104,7 +104,7 @@ Algoritma Program Utama
             write (layar) "Opsi tersebut tidak tersedia\n"
          endif
 
-         write (layar) "tekan enter untuk kembali ke menu"
+         write (layar) "tekan enter untuk kembali ke opsi menu utama"
          read (keyboard)
       until pilihan = 3
     end
