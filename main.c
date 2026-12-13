@@ -12,60 +12,26 @@ typedef struct {
 } Data_Transaksi;
 
 // MODUL PROCEDURE
-
 void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid);
-    // Penanggung Jawab : Fairuz Khalil Azmi
-    /* Membaca data dari file data_laundry.txt
-        I.S.: File data_laundry.txt belum dibaca, array T kosong.
-        F.S.: Data dari file termuat ke dalam array T, jumlah data (n) terisi, dan mengembalikan status valid
-    */
-
 void Input_Data (Data_Transaksi T[], int *n);
-    // Penanggung Jawab : Fairuz Khalil Azmi
-    /* Menginput data baru dan memperbarui jumlah riwayat transaksi jumlah 
-        I.S.: Array T berisi n data transaksi saat ini.
-        F.S.: Bertambah 1 data transaksi baru yang valid ke dalam array T dan n bertambah 1.
-    */
-
 void Simpan_Data (Data_Transaksi T[], int *n, int *status);
-    // Penanggung Jawab : Adika Ramadhan Putra & Fairuz Khalil Azmi
-    /* Menyimpan data baru ke dalam file data_laundry.txt
-        I.S.: Array T berisi n buah data transaksi.
-        F.S.: Seluruh data dalam array T tertulis ke dalam file data_laundry.txt. Mengembalikan status true (1) jika berhasil atau false (0) jika gagal.
-    */
-
 void Tampilkan_Riwayat (Data_Transaksi T[], int *n);
-    // Penanggung Jawab : Naufal Luthfi Abdillah & Fairuz Khalil Azmi
-    /* Menampikan Data ke layar berdasarkan pilihan filter
-        I.S.: T berisi n data transaksi, n boleh 0
-        F.S.: Ditampilkan seluruh transaksi, rekapitulasi, atau filter layanan ke layar.
-    */
-
 void Buat_File_data_laundry ();
-    // Penanggung Jawab : Fairuz Khalil Azmi
-    /* Membuat File data_laundry.txt
-        I.S.: File data_laundry.txt belum ada
-        F.S.: File data_laundry.txt sudah ada
-    */
+void Buat_File_data_laundry(void);
+void Tampilkan_Menu(void);
+void Tampilkan_Semua(Data_Transaksi T[], int n);
+void Tampilkan_Per_Layanan(Data_Transaksi T[], int n);
+void Tampilkan_Rekap(Data_Transaksi T[], int n);
+int Hitung_Jumlah_Transaksi(int n);
+float Hitung_Total_Berat(Data_Transaksi T[], int n);
+int Hitung_Jumlah_Diskon(Data_Transaksi T[], int n);
+long Hitung_Total_Pendapatan(Data_Transaksi T[], int n);
 
 // MODUL FUNCTION
-
 float Biaya (int *Jenis_layanan, float *Berat);
-    // Penanggung Jawab : Fairuz Khalil Azmi
-    /* Menghitung biaya berdasarkan jenis layanan
-        I.S.: Terdapat data mentah berat pakaian dan jenis layanan 
-        F.S.: Mengembalikan nilai biaya
-    */
-
-void Bikin_ID (char *id_hasil, int *n);                  // Tidak bisa langsung mengembalikan nilai string (char array)
-    // Penanggung Jawab : Fairuz Khalil Azmi
-    /* Membuat ID berdasarkan jumlah riwayat transaksi
-        I.S.: tersedia informasi jumlah riwayat transaksi
-        F.S.: ID sudah berhasil dibuat
-   */
+void Bikin_ID (char *id_hasil, int *n);                 
 
 // PROGRAM UTAMA
-
 int main(){
     Data_Transaksi Data[100];
     int Jumlah_Riwayat = 0;
