@@ -21,5 +21,5 @@ char buat_id(int n);
 
 
 int main(){
-    
+    struct data transaksi[100];
 }
