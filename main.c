@@ -24,10 +24,10 @@ void Tampilkan_Per_Layanan(Data_Transaksi T[], int n);
 void Tampilkan_Rekap(Data_Transaksi T[], int n);
 void Tampilkan_Jenis_Layanan(void);
 void Opsi_Data_Yang_Akan_Ditampilkan(void);
+void Bikin_ID (char *id_hasil, int *n);
 
 // MODUL FUNCTION
 float Biaya (int *Jenis_layanan, float *Berat);
-void Bikin_ID (char *id_hasil, int *n);
 int Hitung_Jumlah_Transaksi(int n);
 float Hitung_Total_Berat(Data_Transaksi T[], int n);
 int Hitung_Jumlah_Diskon(Data_Transaksi T[], int n);
