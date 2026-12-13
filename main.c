@@ -7,7 +7,7 @@ struct data{
     char layanan;
     float berat;
     float biaya;
-}transaksi;
+};
 
 void baca_riwayat_data(transaksi);
 void input_data(transaksi);
