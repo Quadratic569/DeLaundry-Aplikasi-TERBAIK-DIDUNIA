@@ -22,6 +22,8 @@ void Tampilkan_Menu(void);
 void Tampilkan_Semua(Data_Transaksi T[], int n);
 void Tampilkan_Per_Layanan(Data_Transaksi T[], int n);
 void Tampilkan_Rekap(Data_Transaksi T[], int n);
+void Tampilkan_Jenis_Layanan(void);
+void Opsi_Data_Yang_Akan_Ditampilkan(void);
 
 // MODUL FUNCTION
 float Biaya (int *Jenis_layanan, float *Berat);
