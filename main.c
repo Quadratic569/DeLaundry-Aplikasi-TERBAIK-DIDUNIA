@@ -45,11 +45,7 @@ int main(){
 
     if (status) {
         for (pilihan = 0; pilihan != 3;) {
-            printf ("=== MENU APLIKASI LAUNDRY ===\n");
-            printf ("1. Input Transaksi\n");
-            printf ("2. Cetak Data Laundry\n");
-            printf ("3. Keluar\n");
-
+            
             printf ("Pilihan menu : ");
             scanf (" %d", &pilihan);
 
@@ -79,6 +75,12 @@ int main(){
 }
 
 // BODY MODUL PROCEDURE
+void Tampilkan_Menu(){
+    printf("=== MENU APLIKASI LAUNDRY ===\n");
+    printf("1. Input Transaksi\n");
+    printf("2. Cetak Data Laundry\n");
+    printf("3. Keluar\n");
+}
 
 void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid) {
     Data_Transaksi temp;
