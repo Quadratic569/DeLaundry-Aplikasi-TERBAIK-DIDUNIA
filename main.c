@@ -31,7 +31,8 @@ float Biaya (int *Jenis_layanan, float *Berat);
 int Hitung_Jumlah_Transaksi(int n);
 float Hitung_Total_Berat(Data_Transaksi T[], int n);
 int Hitung_Jumlah_Diskon(Data_Transaksi T[], int n);
-long Hitung_Total_Pendapatan(Data_Transaksi T[], int n);             
+long Hitung_Total_Pendapatan(Data_Transaksi T[], int n);   
+char *Bikin_ID(int n, char ID[]);      
 
 // PROGRAM UTAMA
 int main(){
