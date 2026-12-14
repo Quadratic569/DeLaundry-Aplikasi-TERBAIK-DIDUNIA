@@ -48,7 +48,7 @@ int main(){
 
     if (status) {
         for (pilihan = 0; pilihan != 3;) {
-            Tampilkan_Menu()
+            Tampilkan_Menu();
             printf ("Pilihan menu : ");
             scanf (" %d", &pilihan);
 
