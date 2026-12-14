@@ -48,7 +48,7 @@ int main(){
 
     if (status) {
         for (pilihan = 0; pilihan != 3;) {
-            
+            Tampilkan_Menu()
             printf ("Pilihan menu : ");
             scanf (" %d", &pilihan);
 
@@ -87,36 +87,21 @@ void Tampilkan_Menu(){
 
 void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid) {
     Data_Transaksi temp;
-    char pilihan = 0;
+    FILE *file;
 
     *n = 0;
     *valid = 1;
 
-    FILE *file;
     file = fopen ("data_laundry.txt", "r");
     if (file == NULL) {
-        printf ("error: Gagal membuka file data_laundry\n");
-        while (pilihan != 'Y' && pilihan != 'N') {
-            printf ("ingin membuat file data baru? (Y/N) : ");
-            scanf (" %c", &pilihan);
-
-            if (pilihan != 'Y' && pilihan != 'N') {
-                printf ("Hanya menerima jawaban Y (yes) atau N (no)\n");
-            }
-        }
-
-        if (pilihan == 'Y') {
-            Buat_File_data_laundry ();
-        } else if (pilihan == 'N') {
-            *valid = 0;
-        }
-
-    } else if (file != NULL) {
-        fscanf (file, " %4[^|] | %50[^|] | %13[^|] | %12[^|] | %f | %f\n", temp.ID, temp.Nama, temp.Telp, temp.Layanan, &temp.Berat, &temp.Biaya);
-        while (!feof(file)) {
+        printf ("File data_laundry.txt belum ada, membuat file baru...\n");
+        Buat_File_data_laundry ();
+    } else {
+        while (fscanf (file, " %4[^|] | %50[^|] | %13[^|] | %12[^|] | %f | %f\n",
+                       temp.ID, temp.Nama, temp.Telp, temp.Layanan,
+                       &temp.Berat, &temp.Biaya) == 6) {
+            T[*n] = temp;
             (*n)++;
-            T[*n - 1] = temp;
-            fscanf (file, " %4[^|] | %50[^|] | %13[^|] | %12[^|] | %f | %f\n", temp.ID, temp.Nama, temp.Telp, temp.Layanan, &temp.Berat, &temp.Biaya);
         }
         fclose (file);
     }
@@ -182,7 +167,7 @@ void Input_Data (Data_Transaksi T[], int *n) {
         printf ("ID Transaksi      : %s\n", temp.ID);
 
         while (Validasi != 'Y' && Validasi != 'N') {
-            printf ("ingin membuat file data baru? (Y/N) : ");
+            printf ("Simpan transaksi ini? (Y/N) : ");
             scanf (" %c", &Validasi);
 
             if (Validasi != 'Y' && Validasi != 'N') {
