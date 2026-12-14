@@ -191,7 +191,7 @@ void Input_Data (Data_Transaksi T[], int *n) {
         }
     }
 
-    T[*n + 1] = temp;
+    T[*n] = temp;
     (*n)++;
 }
 
@@ -202,7 +202,7 @@ void Simpan_Data (Data_Transaksi T[], int *n, int *status) {
         printf ("error: Gagal membuka file data_laundry.txt\n");
         *status = 0;
     } else {
-        fprintf (file, "%s|%s|%s|%s|%.3f|%.0f\n", T[*n].ID, T[*n].Nama, T[*n].Telp, T[*n].Layanan, T[*n].Berat, T[*n].Biaya);
+        fprintf (file, "%s|%s|%s|%s|%.3f|%.0f\n", T[*n - 1].ID, T[*n - 1].Nama, T[*n - 1].Telp, T[*n - 1].Layanan, T[*n - 1].Berat, T[*n - 1].Biaya);
         fclose(file);
         *status = 1;
     }
