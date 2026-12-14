@@ -60,7 +60,7 @@ int main(){
                     status = 1;
                 }
             } else if (pilihan == 2) {
-                Tampilkan_Riwayat (Data, &Jumlah_Riwayat);          // Belum
+                Menu_Cetak_Data (Data, &Jumlah_Riwayat);
             } else if (pilihan != 3) {
                 printf ("Opsi tersebut tidak tersedia\n");
             }
@@ -208,7 +208,7 @@ void Simpan_Data (Data_Transaksi T[], int *n, int *status) {
     }
 }
 
-void Tampilkan_Riwayat (Data_Transaksi T[], int *n) {
+void Menu_Cetak_Data (Data_Transaksi T[], int *n) {
     if (!(*n)) {
         printf ("Belum ada transaksi\n");
     } else {
