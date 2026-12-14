@@ -13,26 +13,29 @@ typedef struct {
 
 // MODUL PROCEDURE
 void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid);
+void Buat_File_data_laundry (void);
 void Input_Data (Data_Transaksi T[], int *n);
 void Simpan_Data (Data_Transaksi T[], int *n, int *status);
-void Tampilkan_Riwayat (Data_Transaksi T[], int *n);
-void Buat_File_data_laundry ();
-void Buat_File_data_laundry(void);
-void Tampilkan_Menu(void);
-void Tampilkan_Semua(Data_Transaksi T[], int n);
-void Tampilkan_Per_Layanan(Data_Transaksi T[], int n);
-void Tampilkan_Rekap(Data_Transaksi T[], int n);
-void Tampilkan_Jenis_Layanan(void);
-void Opsi_Data_Yang_Akan_Ditampilkan(void);
 void Bikin_ID (char *id_hasil, int *n);
+void Tampilkan_Menu (void);
+void Menu_Cetak_Data (Data_Transaksi T[], int *n);
+void Opsi_Data_Yang_Akan_Ditampilkan (void);
+void Tampilkan_Jenis_Layanan (void);
+void Tampilkan_Semua (Data_Transaksi T[], int n);
+void Tampilkan_Per_Layanan (Data_Transaksi T[], int n);
+void Tampilkan_Rekap (Data_Transaksi T[], int n);
+void Tampilkan_Perbandingan_Harga (float *Berat);    
+void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n);
 
 // MODUL FUNCTION
 float Biaya (int *Jenis_layanan, float *Berat);
-int Hitung_Jumlah_Transaksi(int n);
-float Hitung_Total_Berat(Data_Transaksi T[], int n);
-int Hitung_Jumlah_Diskon(Data_Transaksi T[], int n);
-long Hitung_Total_Pendapatan(Data_Transaksi T[], int n);   
-char *Bikin_ID(int n, char ID[]);      
+int   Nama_Kosong (char Nama[]);
+int   Hitung_Jumlah_Transaksi (int n);
+float Hitung_Total_Berat (Data_Transaksi T[], int n);
+int   Hitung_Jumlah_Diskon (Data_Transaksi T[], int n);
+float Hitung_Total_Pendapatan (Data_Transaksi T[], int n);
+float Biaya_Operasional_Per_Kg (char Layanan[]);
+int   Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru); 
 
 // PROGRAM UTAMA
 int main(){
