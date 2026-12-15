@@ -98,7 +98,7 @@ Kamus Data
       }
 
    // Variabel lokal pada program utama
-      Data           : array[1..100] of Data_Transaksi
+      Data           : array[1..999] of Data_Transaksi
       Jumlah_Riwayat : integer   {Mencatat jumlah riwayat transaksi}
       pilihan        : integer
       opsi_data      : integer
