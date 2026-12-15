@@ -64,11 +64,13 @@ int main(){
                 printf ("Opsi tersebut tidak tersedia\n");
             }
 
+            while (getchar() != '\n');
             printf ("tekan enter untuk kembali ke opsi menu utama\n");
             getchar();
         }
     } else if (!status) {
         printf ("Maaf, aplikasi mengalami kendala\n");
+        while (getchar() != '\n');
         printf ("tekan enter untuk keluar\n");
         getchar();
     }
