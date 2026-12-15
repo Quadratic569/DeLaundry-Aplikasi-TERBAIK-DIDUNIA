@@ -328,7 +328,9 @@ void Tampilkan_Rekap (Data_Transaksi T[], int n){
 }
 
 void Tampilkan_Jenis_Layanan () {
-    printf ("Pilih Jenis Layanan...\n");
+    printf ("==============================================\n");
+    printf ("   Pilih Jenis Layananan Yang Ingin Dicetak\n");
+    printf ("==============================================\n");
     printf ("1. Cuci Kering\n");
     printf ("2. Cuci Setrika\n");
     printf ("3. Express\n");
