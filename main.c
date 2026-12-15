@@ -31,11 +31,11 @@ float Biaya (int Jenis_layanan, float Berat);
 int   Nama_Kosong (char Nama[]);
 int   Hitung_Jumlah_Transaksi (int n);
 float Hitung_Total_Berat (Data_Transaksi T[], int n);
-int   Hitung_Jumlah_Diskon (Data_Transaksi T[], int n);
 float Hitung_Total_Pendapatan (Data_Transaksi T[], int n);
 float Biaya_Operasional_Per_Kg (char Layanan[]);
 int   Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru); 
-float SUM_data(Data_Transaksi T[], int n);
+float SUM_data (Data_Transaksi T[], int n, int tipe);
+int   Jumlah_Diskon (Data_Transaksi T[], int n);
 
 // PROGRAM UTAMA
 int main(){
@@ -132,7 +132,7 @@ void Input_Data (Data_Transaksi T[], int *n) {
             printf ("Berat Laundry (kg) : ");
             scanf (" %f", &temp.Berat);
             if (temp.Berat <= 0) {
-                printf ("Berat harus lebih beras dari 0!\n");
+                printf ("Berat harus lebih berat dari 0!\n");
             }
         }
 
@@ -316,7 +316,11 @@ void Tampilkan_Per_Layanan (Data_Transaksi T[], int n){
 }
 
 void Tampilkan_Rekap (Data_Transaksi T[], int n){
-
+    printf ("=== REKAPITULASI ===\n");
+    printf ("Jumlah Transaksi   : %d\n", n);
+    printf ("Total Berat Cucian : %.2f\n", SUM_data (T, n, 1));
+    printf ("Transaksi Diskon   : %d\n", Jumlah_Diskon (T, n));
+    printf ("Total Pendapatan   : Rp %.0f", SUM_data (T, n, 2));
 }
 
 void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n){
@@ -351,4 +355,31 @@ float Biaya (int Jenis_layanan, float Berat) {
 
 void Bikin_ID (char *id_hasil, int *n) {
     sprintf(id_hasil, "L%03d", *n + 1);
+}
+
+float SUM_data (Data_Transaksi T[], int n, int tipe) {
+    float Hasil = 0;
+
+    for (int i = 0; i < n; i++) {
+        switch (tipe) {
+            case 1:
+                Hasil += T[i].Berat;
+                break;
+            case 2:
+                Hasil += T[i].Biaya;
+                break;
+        }
+    }
+
+    return Hasil;
+}
+
+float Jumlah_Diskon (Data_Transaksi T[], int n) {
+    int Hasil = 0;
+    for (int i = 0; i < n; i++) {
+        if (T[i].Berat > 5) {
+            Hasil += 1;
+        }
+    }
+    return Hasil;
 }
