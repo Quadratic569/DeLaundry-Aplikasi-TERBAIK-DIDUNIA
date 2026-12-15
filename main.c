@@ -20,11 +20,10 @@ void Bikin_ID (char *id_hasil, int *n);
 void Tampilkan_Menu (void);
 void Menu_Cetak_Data (Data_Transaksi T[], int *n);
 void Opsi_Data_Yang_Akan_Ditampilkan (void);
-void Tampilkan_Jenis_Layanan (void);
 void Tampilkan_Semua (Data_Transaksi T[], int n);
 void Tampilkan_Per_Layanan (Data_Transaksi T[], int n);
 void Tampilkan_Rekap (Data_Transaksi T[], int n);
-void Tampilkan_Perbandingan_Harga (float Berat);    
+void Tampilkan_JenisLayanan_Dan_Harga (float Berat);    
 void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n);
 
 // MODUL FUNCTION
@@ -110,11 +109,12 @@ void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid) {
 void Input_Data (Data_Transaksi T[], int *n) {
     Data_Transaksi temp;
     int Layanan;
-    int Valid = 0;
+    int Valid;
     char Validasi = 0;
 
     while (Validasi != 'Y') {
         fflush(stdin);
+        Valid = 0;
 
         printf ("Input...\n");
 
@@ -226,12 +226,6 @@ void Buat_File_data_laundry () {
     }
 }
 
-void Tampilkan_Jenis_Layanan (void) {
-    printf ("Pilih Jenis Layanan...\n");
-    printf ("1. Cuci Kering\n");
-    printf ("2. Cuci Setrika\n");
-    printf ("3. Express\n");
-}
 
 void Opsi_Data_Yang_Akan_Ditampilkan (void){
     printf ("=== CETAK DATA LAUNDRY ===\n");
@@ -242,7 +236,7 @@ void Opsi_Data_Yang_Akan_Ditampilkan (void){
     printf ("5. Kembali ke Menu Utama\n");
 }
 
-void Tampilkan_Perbandingan_Harga (float Berat) {
+void Tampilkan_JenisLayanan_Dan_Harga (float Berat) {
     printf ("Pilih Jenis Layanan...\n");
     printf ("1. Cuci Kering  : Rp %.0f\n", Biaya (1, Berat));
     printf ("2. Cuci Setrika : Rp %.0f\n", Biaya (2, Berat));
@@ -325,9 +319,6 @@ void Tampilkan_Rekap (Data_Transaksi T[], int n){
 void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n){
 
 }
-
-
-
 
 // BODY MODUL FUNCTION
 
