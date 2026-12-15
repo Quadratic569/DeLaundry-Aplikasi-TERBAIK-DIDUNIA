@@ -20,6 +20,7 @@ void Bikin_ID (char *id_hasil, int *n);
 void Tampilkan_Menu (void);
 void Menu_Cetak_Data (Data_Transaksi T[], int *n);
 void Opsi_Data_Yang_Akan_Ditampilkan (void);
+void Tampilkan_Jenis_Layanan (void);
 void Tampilkan_Semua (Data_Transaksi T[], int n);
 void Tampilkan_Per_Layanan (Data_Transaksi T[], int n);
 void Tampilkan_Rekap (Data_Transaksi T[], int n);
@@ -138,7 +139,7 @@ void Input_Data (Data_Transaksi T[], int *n) {
 
         while (!Valid) {
             Valid = 0;
-            Tampilkan_Perbandingan_Harga (temp.Berat);
+            Tampilkan_JenisLayanan_Dan_Harga (temp.Berat);
             printf ("Pilihan : ");
             scanf (" %d", &Layanan);
 
@@ -321,6 +322,10 @@ void Tampilkan_Rekap (Data_Transaksi T[], int n){
     printf ("Total Berat Cucian : %.2f\n", SUM_data (T, n, 1));
     printf ("Transaksi Diskon   : %d\n", Jumlah_Diskon (T, n));
     printf ("Total Pendapatan   : Rp %.0f", SUM_data (T, n, 2));
+}
+
+void Tampilkan_Jenis_Layanan (){
+
 }
 
 void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n){
