@@ -62,7 +62,7 @@ Kamus Data
       F.S.: File data_laundry.txt sudah ada
       }
 
-      procedure Rekapitulasi (input T : array[1..100] of Transaksi, input n : integer)
+      procedure Tampilkan_Rekap (input T : array[1..100] of Transaksi, input n : integer)
       {Penanggung Jawab : Fairuz Khalil Azmi}
       {Merekap data 
       I.S.: Array T berisi n data transaksi.
@@ -141,7 +141,7 @@ Algoritma Program Utama
                      read (keyboard) opsi_data
    
                      if opsi_data = 1 then
-                        Rekapitulasi (Data, Jumlah_Riwayat)
+                        Tampilkan_Rekap (Data, Jumlah_Riwayat)
 
                      else if opsi_data = 2 then
                         Tampilkan_Riwayat (Data, Jumlah_Riwayat)
@@ -339,8 +339,8 @@ Algoritma
       // Membuat file baru
    end procedure
 
-Body Modul Rekapitulasi
-   procedure Rekapitulasi (input T : array[1..100] of Transaksi, input n : integer)
+Body Modul Tampilkan_Rekap
+   procedure Tampilkan_Rekap (input T : array[1..100] of Transaksi, input n : integer)
    {Penanggung Jawab : Fairuz Khalil Azmi}
    {Merekap data 
    I.S.: Array T berisi n data transaksi.
