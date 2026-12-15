@@ -136,9 +136,9 @@ void Input_Data (Data_Transaksi T[], int *n) {
         while (!Valid) {
             Valid = 0;
             printf ("Pilih Jenis Layanan...\n");
-            printf ("1. Cuci Kering\n");
-            printf ("2. Cuci Setrika\n");
-            printf ("3. Express\n");
+            printf ("1. Cuci Kering  : Rp %.0f\n", Biaya (1, &temp.Berat));
+            printf ("2. Cuci Setrika : Rp %.0f\n", Biaya (2, &temp.Berat));
+            printf ("3. Express      : Rp %.0f\n", Biaya (3, &temp.Berat));
 
             printf ("Pilihan : ");
             scanf (" %d", &Layanan);
