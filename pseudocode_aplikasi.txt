@@ -347,22 +347,16 @@ Body Modul Tampilkan_Rekap
    F.S.: Layar muncul hasil rekap.
    }
 
-Kamus Lokal
-   Total_Berat      : real
-   Total_Diskon     : integer
-   Total_Pendapatan : float
+Kamus lokal
+   -
 
 Algoritma
    begin
-      Total_Berat ← SUM_data (T, n, 1)               // 1 = Berat                     // Udah
-      Total_Diskon ← Jumlah_Diskon (T, n)                                             // Udah
-      Total_Pendapatan ← SUM_data (T, n, 2)          // 2 = Pendapatan
-
       write (layar) "=== REKAPITULASI ==="
       write (layar) "Jumlah Transaksi   : ", n
-      write (layar) "Total Berat Cucian : ", Total_Berat, " kg"
-      write (layar) "Transaksi Diskon   : ", Total_Diskon, " Pelanggan"
-      write (layar) "Total Pendapatan   : Rp ", Total_Pendapatan
+      write (layar) "Total Berat Cucian : ", SUM_data (T, n, 1), " kg"
+      write (layar) "Transaksi Diskon   : ", Jumlah_Diskon (T, n), " Pelanggan"
+      write (layar) "Total Pendapatan   : Rp ", SUM_data (T, n, 2)
    end procedure
 
 Body Modul Biaya
