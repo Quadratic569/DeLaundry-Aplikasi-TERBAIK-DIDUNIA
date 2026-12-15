@@ -327,8 +327,11 @@ void Tampilkan_Rekap (Data_Transaksi T[], int n){
     getchar();
 }
 
-void Tampilkan_Jenis_Layanan (){
-
+void Tampilkan_Jenis_Layanan () {
+    printf ("Pilih Jenis Layanan...\n");
+    printf ("1. Cuci Kering\n");
+    printf ("2. Cuci Setrika\n");
+    printf ("3. Express\n");
 }
 
 void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n){
