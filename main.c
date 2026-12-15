@@ -28,7 +28,7 @@ void Tampilkan_Perbandingan_Harga (float *Berat);
 void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n);
 
 // MODUL FUNCTION
-float Biaya (int *Jenis_layanan, float *Berat);
+float Biaya (int Jenis_layanan, float Berat);
 int   Nama_Kosong (char Nama[]);
 int   Hitung_Jumlah_Transaksi (int n);
 float Hitung_Total_Berat (Data_Transaksi T[], int n);
@@ -136,9 +136,9 @@ void Input_Data (Data_Transaksi T[], int *n) {
         while (!Valid) {
             Valid = 0;
             printf ("Pilih Jenis Layanan...\n");
-            printf ("1. Cuci Kering  : Rp %.0f\n", Biaya (1, &temp.Berat));
-            printf ("2. Cuci Setrika : Rp %.0f\n", Biaya (2, &temp.Berat));
-            printf ("3. Express      : Rp %.0f\n", Biaya (3, &temp.Berat));
+            printf ("1. Cuci Kering  : Rp %.0f\n", Biaya (1, temp.Berat));
+            printf ("2. Cuci Setrika : Rp %.0f\n", Biaya (2, temp.Berat));
+            printf ("3. Express      : Rp %.0f\n", Biaya (3, temp.Berat));
 
             printf ("Pilihan : ");
             scanf (" %d", &Layanan);
@@ -155,7 +155,7 @@ void Input_Data (Data_Transaksi T[], int *n) {
                         strcpy (temp.Layanan, "Express");
                         break;
                 }
-                temp.Biaya = Biaya (&Layanan, &temp.Berat);
+                temp.Biaya = Biaya (Layanan, temp.Berat);
                 Valid = 1;
             } else {
                 printf ("Layanan tidak tersedia, mohon pilih layanan yang tersedia\n");
@@ -214,10 +214,10 @@ void Buat_File_data_laundry () {
 
 // BODY MODUL FUNCTION
 
-float Biaya (int *Jenis_layanan, float *Berat) {
+float Biaya (int Jenis_layanan, float Berat) {
     int Tarif;
     float Hasil;
-    switch (*Jenis_layanan) {
+    switch (Jenis_layanan) {
         case 1:
             Tarif = 5000;
             break;
