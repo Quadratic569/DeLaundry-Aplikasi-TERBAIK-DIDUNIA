@@ -115,7 +115,7 @@ void Input_Data (Data_Transaksi T[], int *n) {
     while (Validasi != 'Y') {
         fflush(stdin);
         Valid = 0;
-
+        Validasi = 0;
         printf ("Input...\n");
 
         printf ("Nama Pelanggan    : ");
