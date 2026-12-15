@@ -135,11 +135,7 @@ void Input_Data (Data_Transaksi T[], int *n) {
 
         while (!Valid) {
             Valid = 0;
-            printf ("Pilih Jenis Layanan...\n");
-            printf ("1. Cuci Kering  : Rp %.0f\n", Biaya (1, temp.Berat));
-            printf ("2. Cuci Setrika : Rp %.0f\n", Biaya (2, temp.Berat));
-            printf ("3. Express      : Rp %.0f\n", Biaya (3, temp.Berat));
-
+            Tampilkan_Perbandingan_Harga (temp.Berat);
             printf ("Pilihan : ");
             scanf (" %d", &Layanan);
 
@@ -197,9 +193,26 @@ void Menu_Cetak_Data (Data_Transaksi T[], int *n) {
     if (!(*n)) {
         printf ("Belum ada transaksi\n");
     } else {
-        
+         while (Opsi != 5) {
+            Opsi_Data_Yang_Akan_Ditampilkan ();
+            printf ("Pilihan : ");
+            scanf (" %d", &Opsi);
+
+            if (Opsi == 1){
+                Tampilkan_Semua(T, *n);
+            } else if (Opsi == 2){
+                Tampilkan_Per_Layanan(T, *n);
+            } else if (Opsi == 3){
+                Tampilkan_Rekap(T, *n);
+            } else if (Opsi == 4){
+                Tampilkan_Laporan_Laba(T, *n);
+            } else if (Opsi != 5){
+                printf ("Opsi tersebut tidak tersedia\n");
+            }
+        }
     }
 }
+
 
 void Buat_File_data_laundry () {
     FILE *file;
@@ -212,10 +225,98 @@ void Buat_File_data_laundry () {
     }
 }
 
+void Opsi_Data_Yang_Akan_Ditampilkan (void){
+    printf ("=== CETAK DATA LAUNDRY ===\n");
+    printf ("1. Tampilkan Semua Transaksi\n");
+    printf ("2. Tampilkan Transaksi per Jenis Layanan\n");
+    printf ("3. Tampilkan Rekapitulasi\n");
+    printf ("4. Laporan Laba Bersih\n");
+    printf ("5. Kembali ke Menu Utama\n");
+}
+
+void Tampilkan_Perbandingan_Harga (float Berat) {
+    printf ("Pilih Jenis Layanan...\n");
+    printf ("1. Cuci Kering  : Rp %.0f\n", Biaya (1, *Berat));
+    printf ("2. Cuci Setrika : Rp %.0f\n", Biaya (2, *Berat));
+    printf ("3. Express      : Rp %.0f\n", Biaya (3, *Berat));
+}
+
+void Tampilkan_Semua (Data_Transaksi T[], int n){
+    int i;
+    printf ("==============================================================================\n");
+    printf ("                              LAPORAN LAUNDRY\n");
+    printf ("==============================================================================\n");
+    printf ("%-5s %-20s %-14s %-13s %8s %12s\n",
+            "ID", "Nama", "Nomor Telepon", "Layanan", "Berat", "Biaya");
+    printf ("------------------------------------------------------------------------------\n");
+
+    for (i = 0; i < n; i++) {
+        printf ("%-5s %-20s %-14s %-13s %5.1f kg Rp %9.0f\n",
+                T[i].ID, T[i].Nama, T[i].Telp, T[i].Layanan,
+                T[i].Berat, T[i].Biaya);
+    }
+
+    printf ("------------------------------------------------------------------------------\n");
+}
+
+void Tampilkan_Per_Layanan (Data_Transaksi T[], int n){
+    int Layanan = 0;
+    int i;
+    int Jumlah_Ditemukan = 0;
+    char Nama_Layanan[13];
+
+    // Pilih layanan, ulangi sampai valid
+    while (Layanan < 1 || Layanan > 3) {
+        Tampilkan_Jenis_Layanan ();
+        printf ("Pilihan : ");
+        scanf (" %d", &Layanan);
+        if (Layanan < 1 || Layanan > 3) {
+            printf ("Layanan tidak tersedia, mohon pilih layanan yang tersedia\n");
+        }
+    }
+
+    // Ubah nomor pilihan menjadi nama layanan
+    switch (Layanan) {
+        case 1:
+            strcpy (Nama_Layanan, "Cuci Kering");
+            break;
+        case 2:
+            strcpy (Nama_Layanan, "Cuci Setrika");
+            break;
+        case 3:
+            strcpy (Nama_Layanan, "Express");
+            break;
+    }
+
+    printf ("==============================================================================\n");
+    printf ("                    TRANSAKSI LAYANAN %s\n", Nama_Layanan);
+    printf ("==============================================================================\n");
+    printf ("%-5s %-20s %-14s %-13s %8s %12s\n",
+            "ID", "Nama", "Nomor Telepon", "Layanan", "Berat", "Biaya");
+    printf ("------------------------------------------------------------------------------\n");
+
+    // Tampilkan hanya transaksi yang layanannya cocok
+    for (i = 0; i < n; i++) {
+        if (strcmp (T[i].Layanan, Nama_Layanan) == 0) {
+            printf ("%-5s %-20s %-14s %-13s %5.1f kg Rp %9.0f\n",
+                    T[i].ID, T[i].Nama, T[i].Telp, T[i].Layanan,
+                    T[i].Berat, T[i].Biaya);
+            Jumlah_Ditemukan++;
+        }
+    }
+
+    if (Jumlah_Ditemukan == 0) {
+        printf ("Belum ada transaksi untuk layanan %s\n", Nama_Layanan);
+    }
+    printf ("------------------------------------------------------------------------------\n");
+    printf ("Jumlah transaksi %s = %d\n", Nama_Layanan, Jumlah_Ditemukan);
+}
+
+
 // BODY MODUL FUNCTION
 
 float Biaya (int Jenis_layanan, float Berat) {
-    int Tarif;
+    int Tarif = 0;
     float Hasil;
     switch (Jenis_layanan) {
         case 1:
