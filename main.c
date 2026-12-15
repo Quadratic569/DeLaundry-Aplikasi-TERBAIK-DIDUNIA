@@ -321,7 +321,7 @@ void Tampilkan_Rekap (Data_Transaksi T[], int n){
     printf ("Jumlah Transaksi   : %d\n", n);
     printf ("Total Berat Cucian : %.2f\n", SUM_data (T, n, 1));
     printf ("Transaksi Diskon   : %d\n", Jumlah_Diskon (T, n));
-    printf ("Total Pendapatan   : Rp %.0f", SUM_data (T, n, 2));
+    printf ("Total Pendapatan   : Rp %.0f\n", SUM_data (T, n, 2));
 }
 
 void Tampilkan_Jenis_Layanan (){
