@@ -39,7 +39,7 @@ float SUM_data(Data_Transaksi T[], int n);
 
 // PROGRAM UTAMA
 int main(){
-    Data_Transaksi Data[100];
+    Data_Transaksi Data[999];
     int Jumlah_Riwayat = 0;
     int pilihan = 0;
     int status = 1;
