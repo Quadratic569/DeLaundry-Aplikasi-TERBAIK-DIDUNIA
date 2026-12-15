@@ -30,9 +30,6 @@ void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n);
 // MODUL FUNCTION
 float Biaya (int Jenis_layanan, float Berat);
 int   Nama_Kosong (char Nama[]);
-int   Hitung_Jumlah_Transaksi (int n);
-float Hitung_Total_Berat (Data_Transaksi T[], int n);
-float Hitung_Total_Pendapatan (Data_Transaksi T[], int n);
 float Biaya_Operasional_Per_Kg (char Layanan[]);
 int   Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru); 
 float SUM_data (Data_Transaksi T[], int n, int tipe);
