@@ -229,9 +229,9 @@ float Biaya (int Jenis_layanan, float Berat) {
             break;
     }
 
-    Hasil = (*Berat) * Tarif;
+    Hasil = Berat * Tarif;
 
-    if (*Berat > 5) {
+    if (Berat > 5) {
         Hasil -= (Hasil * 10)/100;
     }
 
