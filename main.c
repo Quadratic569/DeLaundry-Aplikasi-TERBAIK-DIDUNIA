@@ -334,14 +334,6 @@ void Tampilkan_Jenis_Layanan () {
     printf ("----------------------------------------------\n");
 }
 
-int Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru){
-
-}
-
-float Biaya_Operasional_Per_Kg (char Layanan[]){
-
-}
-
 void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n){
 
 }
@@ -401,4 +393,12 @@ int Jumlah_Diskon (Data_Transaksi T[], int n) {
         }
     }
     return Hasil;
+}
+
+int Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru){
+
+}
+
+float Biaya_Operasional_Per_Kg (char Layanan[]){
+
 }
