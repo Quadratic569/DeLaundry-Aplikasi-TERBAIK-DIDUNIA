@@ -319,8 +319,8 @@ void Tampilkan_Per_Layanan (Data_Transaksi T[], int n){
 void Tampilkan_Rekap (Data_Transaksi T[], int n){
     printf ("=== REKAPITULASI ===\n");
     printf ("Jumlah Transaksi   : %d\n", n);
-    printf ("Total Berat Cucian : %.2f\n", SUM_data (T, n, 1));
-    printf ("Transaksi Diskon   : %d\n", Jumlah_Diskon (T, n));
+    printf ("Total Berat Cucian : %.2f kg\n", SUM_data (T, n, 1));
+    printf ("Transaksi Diskon   : %d Pelanggan\n", Jumlah_Diskon (T, n));
     printf ("Total Pendapatan   : Rp %.0f\n", SUM_data (T, n, 2));
 }
 
