@@ -35,6 +35,7 @@ int   Hitung_Jumlah_Diskon (Data_Transaksi T[], int n);
 float Hitung_Total_Pendapatan (Data_Transaksi T[], int n);
 float Biaya_Operasional_Per_Kg (char Layanan[]);
 int   Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru); 
+float SUM_data(Data_Transaksi T[], int n);
 
 // PROGRAM UTAMA
 int main(){
