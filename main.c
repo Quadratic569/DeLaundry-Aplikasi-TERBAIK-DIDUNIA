@@ -42,7 +42,7 @@ int main(){
     int pilihan = 0;
     int status = 1;
 
-    Baca_Riwayat_Data(Data, &Jumlah_Riwayat, &status);              // Udah
+    Baca_Riwayat_Data(Data, &Jumlah_Riwayat, &status);
 
     if (status) {
         for (pilihan = 0; pilihan != 3;) {
@@ -51,8 +51,8 @@ int main(){
             scanf (" %d", &pilihan);
 
             if (pilihan == 1) {
-                Input_Data (Data, &Jumlah_Riwayat);                 // Udah
-                Simpan_Data (Data, &Jumlah_Riwayat, &status);       // Udah
+                Input_Data (Data, &Jumlah_Riwayat);
+                Simpan_Data (Data, &Jumlah_Riwayat, &status);
                 if (status == 0) {
                     printf ("error: Gagal menympan data ke file data_laundry.txt\n");
                     status = 1;
@@ -119,10 +119,10 @@ void Input_Data (Data_Transaksi T[], int *n) {
         Validasi = 0;
         printf ("Input...\n");
 
-        printf ("Nama Pelanggan    : ");
+        printf ("Nama Pelanggan     : ");
         scanf (" %50[^\n]", temp.Nama);
 
-        printf ("No. Telepon       : ");
+        printf ("No. Telepon        : ");
         scanf (" %13[^\n]", temp.Telp);
 
         temp.Berat = 0;
@@ -328,9 +328,18 @@ void Tampilkan_Jenis_Layanan () {
     printf ("==============================================\n");
     printf ("   Pilih Jenis Layananan Yang Ingin Dicetak\n");
     printf ("==============================================\n");
-    printf ("1. Cuci Kering\n");
-    printf ("2. Cuci Setrika\n");
-    printf ("3. Express\n");
+    printf (" 1. Cuci Kering\n");
+    printf (" 2. Cuci Setrika\n");
+    printf (" 3. Express\n");
+    printf ("----------------------------------------------\n");
+}
+
+int Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru){
+
+}
+
+float Biaya_Operasional_Per_Kg (char Layanan[]){
+
 }
 
 void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n){
