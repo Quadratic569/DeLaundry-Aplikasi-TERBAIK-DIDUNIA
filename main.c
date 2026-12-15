@@ -374,7 +374,7 @@ float SUM_data (Data_Transaksi T[], int n, int tipe) {
     return Hasil;
 }
 
-float Jumlah_Diskon (Data_Transaksi T[], int n) {
+int Jumlah_Diskon (Data_Transaksi T[], int n) {
     int Hasil = 0;
     for (int i = 0; i < n; i++) {
         if (T[i].Berat > 5) {
