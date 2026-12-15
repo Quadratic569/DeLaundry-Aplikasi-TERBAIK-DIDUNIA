@@ -24,7 +24,7 @@ void Tampilkan_Jenis_Layanan (void);
 void Tampilkan_Semua (Data_Transaksi T[], int n);
 void Tampilkan_Per_Layanan (Data_Transaksi T[], int n);
 void Tampilkan_Rekap (Data_Transaksi T[], int n);
-void Tampilkan_Perbandingan_Harga (float *Berat);    
+void Tampilkan_Perbandingan_Harga (float Berat);    
 void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n);
 
 // MODUL FUNCTION
@@ -189,7 +189,8 @@ void Simpan_Data (Data_Transaksi T[], int *n, int *status) {
     }
 }
 
-void Menu_Cetak_Data (Data_Transaksi T[], int *n) {
+void Menu_Cetak_Data (Data_Transaksi T[], int *n){
+    int Opsi = 0;
     if (!(*n)) {
         printf ("Belum ada transaksi\n");
     } else {
@@ -225,6 +226,13 @@ void Buat_File_data_laundry () {
     }
 }
 
+void Tampilkan_Jenis_Layanan (void) {
+    printf ("Pilih Jenis Layanan...\n");
+    printf ("1. Cuci Kering\n");
+    printf ("2. Cuci Setrika\n");
+    printf ("3. Express\n");
+}
+
 void Opsi_Data_Yang_Akan_Ditampilkan (void){
     printf ("=== CETAK DATA LAUNDRY ===\n");
     printf ("1. Tampilkan Semua Transaksi\n");
@@ -236,9 +244,9 @@ void Opsi_Data_Yang_Akan_Ditampilkan (void){
 
 void Tampilkan_Perbandingan_Harga (float Berat) {
     printf ("Pilih Jenis Layanan...\n");
-    printf ("1. Cuci Kering  : Rp %.0f\n", Biaya (1, *Berat));
-    printf ("2. Cuci Setrika : Rp %.0f\n", Biaya (2, *Berat));
-    printf ("3. Express      : Rp %.0f\n", Biaya (3, *Berat));
+    printf ("1. Cuci Kering  : Rp %.0f\n", Biaya (1, Berat));
+    printf ("2. Cuci Setrika : Rp %.0f\n", Biaya (2, Berat));
+    printf ("3. Express      : Rp %.0f\n", Biaya (3, Berat));
 }
 
 void Tampilkan_Semua (Data_Transaksi T[], int n){
@@ -265,7 +273,6 @@ void Tampilkan_Per_Layanan (Data_Transaksi T[], int n){
     int Jumlah_Ditemukan = 0;
     char Nama_Layanan[13];
 
-    // Pilih layanan, ulangi sampai valid
     while (Layanan < 1 || Layanan > 3) {
         Tampilkan_Jenis_Layanan ();
         printf ("Pilihan : ");
@@ -275,7 +282,6 @@ void Tampilkan_Per_Layanan (Data_Transaksi T[], int n){
         }
     }
 
-    // Ubah nomor pilihan menjadi nama layanan
     switch (Layanan) {
         case 1:
             strcpy (Nama_Layanan, "Cuci Kering");
@@ -311,6 +317,16 @@ void Tampilkan_Per_Layanan (Data_Transaksi T[], int n){
     printf ("------------------------------------------------------------------------------\n");
     printf ("Jumlah transaksi %s = %d\n", Nama_Layanan, Jumlah_Ditemukan);
 }
+
+void Tampilkan_Rekap (Data_Transaksi T[], int n){
+
+}
+
+void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n){
+
+}
+
+
 
 
 // BODY MODUL FUNCTION
