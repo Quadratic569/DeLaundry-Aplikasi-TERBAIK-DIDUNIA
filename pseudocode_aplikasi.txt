@@ -97,6 +97,20 @@ Kamus Data
       F.S.: Jumlah pelanggan yang mendapatkan diskon sudah diketahui
       }
 
+      function Biaya_Operasional (input Layanan : string, input Berat : real) → real
+      {Penanggung Jawab : Adika Ramadhan Putra}
+      {Menghitung biaya operasional satu transaksi
+      I.S.: Jenis layanan dan berat cucian diketahui
+      F.S.: Mengembalikan nilai biaya operasional
+      }
+
+      procedure Tampilkan_Laba (input T : array[1..100] of Data_Transaksi, input n : integer)
+      {Penanggung Jawab : Adika Ramadhan Putra}
+      {Menampilkan laporan laba bersih per layanan
+      I.S.: Array T berisi n data transaksi
+      F.S.: Pendapatan, biaya operasional, dan laba bersih per layanan tampil di layar
+      }
+
    // Variabel lokal pada program utama
       Data           : array[1..999] of Data_Transaksi
       Jumlah_Riwayat : integer   {Mencatat jumlah riwayat transaksi}
@@ -115,7 +129,8 @@ Algoritma Program Utama
             write (layar) "=== MENU APLIKASI LAUNDRY ===\n"
             write (layar) "1. Input Transaksi\n"
             write (layar) "2. Cetak Data Laundry\n"
-            write (layar) "3. Keluar\n"
+            write (layar) "3. Laporan Laba Bersih\n"
+            write (layar) "4. Keluar\n"
    
             write (layar) "Pilih menu : "
             read (keyboard) pilihan
@@ -454,3 +469,39 @@ Body Jumlah_Diskon
 
          → Hasil
       end function
+
+Body Modul Biaya_Operasional
+   function Biaya_Operasional (input Layanan : string, input Berat : real) → real
+   {Penanggung Jawab : Adika Ramadhan Putra}
+   {Menghitung biaya operasional satu transaksi
+   I.S.: Jenis layanan dan berat cucian diketahui
+   F.S.: Mengembalikan nilai biaya operasional
+   }
+
+Kamus Data
+   Tarif_Ops : real
+
+Algoritma
+   begin
+      Tarif_Ops ← 0
+      depend on (Layanan)
+         "Cuci Kering"    : Tarif_Ops ← 2000
+         "Cuci Setrika"   : Tarif_Ops ← 3000
+         "Express"        : Tarif_Ops ← 4500
+      end depend
+
+      → Berat * Tarif_Ops
+   end function
+
+Body Modul Tampilkan Laba
+   procedure Tampilkan_Laba (input T : array[1..100] of Data_Transaksi, input n : integer)
+   {Penanggung Jawab : Adika Ramadhan Putra}
+   {Menampilkan laporan laba bersih per layanan
+   I.S.: Array T berisi n data transaksi
+   F.S.: Pendapatan, biaya operasional, dan laba bersih per layanan tampil di layar
+   }
+
+   Kamus Data
+      
+
+ 
