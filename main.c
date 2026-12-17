@@ -30,7 +30,7 @@ void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n);
 // MODUL FUNCTION
 float Biaya (int Jenis_layanan, float Berat);
 int   Nama_Kosong (char Nama[]);
-float Biaya_Operasional_Per_Kg (char Layanan[]);
+float Biaya_Operasional_Per_Kg (char Layanan[], int Berat);
 int   Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru); 
 float SUM_data (Data_Transaksi T[], int n, int tipe);
 int   Jumlah_Diskon (Data_Transaksi T[], int n);
@@ -401,6 +401,16 @@ int Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru){
 
 }
 
-float Biaya_Operasional_Per_Kg (char Layanan[]){
+float Biaya_Operasional_Per_Kg (char Layanan[], int Berat){
+    float Tarif_Ops = 0;
 
+    if (strcmp (Layanan, "Cuci Kering") == 0) {
+        Tarif_Ops = 2000;
+    } else if (strcmp (Layanan, "Cuci Setrika") == 0) {
+        Tarif_Ops = 3000;
+    } else if (strcmp (Layanan, "Express") == 0) {
+        Tarif_Ops = 4500;
+    }
+
+    return Berat * Tarif_Ops;
 }
