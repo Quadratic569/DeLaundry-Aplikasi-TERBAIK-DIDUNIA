@@ -284,12 +284,12 @@ void Tampilkan_Semua (Data_Transaksi T[], int n){
     printf ("=========================================================================================\n");
     printf ("                                    LAPORAN LAUNDRY\n");
     printf ("=========================================================================================\n");
-    printf ("%-5s %-20s %-14s %-13s %8s %12s %02d-%02d-%04d\n",
+    printf ("%-5s %-20s %-14s %-13s %8s %12s %-10s\n",
             "ID", "Nama", "Nomor Telepon", "Layanan", "Berat", "Biaya", "Tanggal");
     printf ("-----------------------------------------------------------------------------------------\n");
 
     for (i = 0; i < n; i++) {
-        printf ("%-5s %-20s %-14s %-13s %5.1f kg Rp %9.0f %02d-%02d-%04d\n",
+        printf ("%-5s %-20s %-14s %-13s %5.1f kg Rp %9.0f  %02d-%02d-%04d\n",
                 T[i].ID, T[i].Nama, T[i].Telp, T[i].Layanan,
                 T[i].Berat, T[i].Biaya, T[i].Waktu.Hari, T[i].Waktu.Bulan, T[i].Waktu.Tahun);
     }
