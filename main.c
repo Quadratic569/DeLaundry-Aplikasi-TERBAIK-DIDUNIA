@@ -38,7 +38,8 @@ typedef struct {
     void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n);
 
     // Level 3
-    void Tampilkan_Jenis_Layanan (void);                      // Ada di bawah Modul Prosedur Tampilkan_Per_Layanan
+    void Tampilkan_Jenis_Layanan (void); // Ada di bawah Modul Prosedur Tampilkan_Per_Layanan
+    void Ambil_Waktu (Time *W);
 
 // MODUL FUNCTION
     // Level 1
@@ -368,6 +369,10 @@ void Tampilkan_Jenis_Layanan () {
 
 void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n){
 
+}
+
+void Ambil_Waktu (TIme *W){
+    
 }
 
 // BODY MODUL FUNCTION
