@@ -35,7 +35,7 @@ typedef struct {
     void Menu_Cetak_Data (Data_Transaksi T[], int *n);
 
     // Level 2
-    void Buat_File_data_laundry (void);
+    void Buat_File_data_laundry (Ver *V);
     void Tampilkan_JenisLayanan_Dan_Harga (float Berat);
     void Bikin_ID (char *id_hasil, int *n);
     void Opsi_Data_Yang_Akan_Ditampilkan (void);
@@ -73,7 +73,7 @@ int main(){
     int pilihan = 0;
     int status = 1;
 
-    Baca_Riwayat_Data (Data, DataVersion, &Jumlah_Riwayat, &status);
+    Baca_Riwayat_Data (Data, &DataVersion, &Jumlah_Riwayat, &status);
 
     if (status) {
         for (pilihan = 0; pilihan != 3;) {
