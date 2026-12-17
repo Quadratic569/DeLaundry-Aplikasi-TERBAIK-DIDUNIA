@@ -39,7 +39,6 @@ typedef struct {
 
     // Level 3
     void Tampilkan_Jenis_Layanan (void); // Ada di bawah Modul Prosedur Tampilkan_Per_Layanan
-    void Ambil_Waktu (Time *W);
 
 // MODUL FUNCTION
     // Level 1
@@ -50,7 +49,8 @@ typedef struct {
     // Level 3
     float Biaya (int Jenis_layanan, float Berat);             // Ada di bawah Modul Prosedur Input_Data dan Prosedur Tampilkan_JenisLayanan_Dan_Harga
     float SUM_data (Data_Transaksi T[], int n, int tipe);     // Ada di bawah Modul Prosedur Tampilkan_Rekap
-    int umlah_Diskon (Data_Transaksi T[], int n);          // Ada di bawah Modul Prosedur Tampilkan_Rekap
+    int umlah_Diskon (Data_Transaksi T[], int n);   // Ada di bawah Modul Prosedur Tampilkan_Rekap
+    Time Ambil_Waktu (void);
 
     //Belum Diposisikan
     float Biaya_Operasional_Per_Kg (char Layanan[], int Berat);
@@ -188,7 +188,7 @@ void Input_Data (Data_Transaksi T[], int *n) {
         printf ("Total Biaya       : %.0f\n", temp.Biaya);
 
         Bikin_ID (temp.ID, n);
-        Ambil_Waktu (&temp.Waktu);
+        temp.Waktu = Ambil_Waktu ();
         printf ("ID Transaksi      : %s\n", temp.ID);
         printf ("Tanggal           : %02d-%02d-%04d\n",temp.Waktu.Hari, temp.Waktu.Bulan, temp.Waktu.Tahun);
 
@@ -202,14 +202,6 @@ void Input_Data (Data_Transaksi T[], int *n) {
             }
         }
     }
-
-    time_t detikMentah = time(NULL);
-    struct tm WaktuSekarang = *localtime(&detikMentah);
-
-    temp.Waktu.Hari = WaktuSekarang.tm_mday;                // Mulai dari 1 sampai 31
-    temp.Waktu.Bulan = WaktuSekarang.tm_mon + 1;            // Mulai dari 0 sampai 11
-    temp.Waktu.Tahun = WaktuSekarang.tm_year + 1900;        // Jumlah tahun sejak 1900
-
     T[*n] = temp;
     (*n)++;
 }
@@ -221,7 +213,9 @@ void Simpan_Data (Data_Transaksi T[], int *n, int *status) {
         printf ("error: Gagal membuka file data_laundry.txt\n");
         *status = 0;
     } else {
-        fprintf (file, "%s|%s|%s|%s|%.3f|%.0f|%02d-%02d-%04d\n", T[*n - 1].ID, T[*n - 1].Nama, T[*n - 1].Telp, T[*n - 1].Layanan, T[*n - 1].Berat, T[*n - 1].Biaya, T[*n - 1].Waktu.Hari, T[*n - 1].Waktu.Bulan, T[*n - 1].Waktu.Tahun);
+        fprintf (file, "%s|%s|%s|%s|%.3f|%.0f|%02d-%02d-%04d\n", T[*n - 1].ID, T[*n - 1].Nama, T[*n - 1].Telp, T[*n - 1].Layanan, 
+                T[*n - 1].Berat, T[*n - 1].Biaya, 
+                T[*n - 1].Waktu.Hari, T[*n - 1].Waktu.Bulan, T[*n - 1].Waktu.Tahun);
         fclose(file);
         *status = 1;
     }
@@ -309,7 +303,9 @@ void Tampilkan_Per_Layanan (Data_Transaksi T[], int n){
     while (Layanan < 1 || Layanan > 3) {
         Tampilkan_Jenis_Layanan ();
         printf ("Pilihan : ");
-        scanf(" %d", &Layanan);
+        scanf (" %d", &Layanan);
+        while (getchar() != '\n');
+
         if (Layanan < 1 || Layanan > 3) {
             printf ("Layanan tidak tersedia, mohon pilih layanan yang tersedia\n");
         }
@@ -327,19 +323,20 @@ void Tampilkan_Per_Layanan (Data_Transaksi T[], int n){
             break;
     }
 
-    printf ("==============================================================================\n");
-    printf ("                    TRANSAKSI LAYANAN %s\n", Nama_Layanan);
-    printf ("==============================================================================\n");
-    printf ("%-5s %-20s %-14s %-13s %8s %12s\n",
-            "ID", "Nama", "Nomor Telepon", "Layanan", "Berat", "Biaya");
-    printf ("------------------------------------------------------------------------------\n");
+    printf ("=========================================================================================\n");
+    printf ("                          TRANSAKSI LAYANAN %s\n", Nama_Layanan);
+    printf ("=========================================================================================\n");
+    printf ("%-5s %-20s %-14s %-13s %8s %12s  %-10s\n",
+            "ID", "Nama", "Nomor Telepon", "Layanan", "Berat", "Biaya", "Tanggal");
+    printf ("-----------------------------------------------------------------------------------------\n");
 
     // Tampilkan hanya transaksi yang layanannya cocok
     for (i = 0; i < n; i++) {
         if (strcmp (T[i].Layanan, Nama_Layanan) == 0) {
-            printf ("%-5s %-20s %-14s %-13s %5.1f kg Rp %9.0f\n",
+            printf ("%-5s %-20s %-14s %-13s %5.1f kg Rp %9.0f  %02d-%02d-%04d\n",
                     T[i].ID, T[i].Nama, T[i].Telp, T[i].Layanan,
-                    T[i].Berat, T[i].Biaya);
+                    T[i].Berat, T[i].Biaya,
+                    T[i].Waktu.Hari, T[i].Waktu.Bulan, T[i].Waktu.Tahun);
             Jumlah_Ditemukan++;
         }
     }
@@ -347,7 +344,7 @@ void Tampilkan_Per_Layanan (Data_Transaksi T[], int n){
     if (Jumlah_Ditemukan == 0) {
         printf ("Belum ada transaksi untuk layanan %s\n", Nama_Layanan);
     }
-    printf ("------------------------------------------------------------------------------\n");
+    printf ("-----------------------------------------------------------------------------------------\n");
     printf ("Jumlah transaksi %s = %d\n", Nama_Layanan, Jumlah_Ditemukan);
 }
 
@@ -357,9 +354,8 @@ void Tampilkan_Rekap (Data_Transaksi T[], int n){
     printf ("Total Berat Cucian : %.2f kg\n", SUM_data (T, n, 1));
     printf ("Transaksi Diskon   : %d Pelanggan\n", Jumlah_Diskon (T, n));
     printf ("Total Pendapatan   : Rp %.0f\n", SUM_data (T, n, 2));
-    while (getchar() != '\n');
     printf ("tekan enter untuk kembali\n");
-    getchar();
+    while (getchar() != '\n');
 }
 
 void Tampilkan_Jenis_Layanan () {
@@ -373,20 +369,47 @@ void Tampilkan_Jenis_Layanan () {
 }
 
 void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n){
-
-}
-
-void Ambil_Waktu (TIme *W){
-    detikMentah = time(NULL);
-    WaktuSekarang = *localtime (&detikMentah);
-    temp.Waktu.Hari  = WaktuSekarang.tm_mday;
-    temp.Waktu.Bulan = WaktuSekarang.tm_mon + 1;
-    temp.Waktu.Tahun = WaktuSekarang.tm_year + 1900;
-    printf ("Tanggal            : %02d-%02d-%04d\n",
-            temp.Waktu.Hari, temp.Waktu.Bulan, temp.Waktu.Tahun);
+    int i;
+    float Operasional;
+    float Laba;
+    float Total_Pendapatan = 0;
+    float Total_Operasional = 0;
+    float Total_Laba = 0;
+    
+    for (i = 0; i < n; i++) {
+        Operasional = Biaya_Operasional_Per_Kg (T[i].Layanan, T[i].Berat);
+        Laba = T[i].Biaya - Operasional;
+        Total_Pendapatan  += T[i].Biaya;
+        Total_Operasional += Operasional;
+        Total_Laba        += Laba;
+    }
+    
+    printf ("================================================================\n");
+    printf ("                   LAPORAN LABA BERSIH\n");
+    printf ("===============================================================\n");
+    printf (    "Total Pendapatan   : Rp %.0f\n", Total_Pendapatan);
+    printf (    "Total Operasional  : Rp %.0f\n", Total_Operasional);
+    printf (    "Laba Bersih        : Rp %.0f\n", Total_Laba);
+    printf ("---------------------------------------------------------------\n");
+    printf ("tekan enter untuk kembali\n");
+    while (getchar() != '\n');
 }
 
 // BODY MODUL FUNCTION
+
+Time Ambil_Waktu (void) {
+    Time Hasil;
+    time_t detikMentah;
+    struct tm WaktuSekarang;
+
+    detikMentah = time(NULL);
+    WaktuSekarang = *localtime(&detikMentah);
+    Hasil.Hari  = WaktuSekarang.tm_mday;
+    Hasil.Bulan = WaktuSekarang.tm_mon + 1;
+    Hasil.Tahun = WaktuSekarang.tm_year + 1900;
+
+    return Hasil;
+}
 
 float Biaya (int Jenis_layanan, float Berat) {
     int Tarif = 0;
