@@ -192,6 +192,10 @@ void Input_Data (Data_Transaksi T[], int *n) {
         printf ("ID Transaksi      : %s\n", temp.ID);
         printf ("Tanggal           : %02d-%02d-%04d\n",temp.Waktu.Hari, temp.Waktu.Bulan, temp.Waktu.Tahun);
 
+        if (Cek_Input_Ganda (T, *n, temp) == 1) {
+            printf ("Peringatan: transaksi yang sama sudah diinput hari ini!\n");
+        }
+
         while (Validasi != 'Y' && Validasi != 'N') {
             printf ("Simpan transaksi ini? (Y/N) : ");
             scanf (" %c", &Validasi);
