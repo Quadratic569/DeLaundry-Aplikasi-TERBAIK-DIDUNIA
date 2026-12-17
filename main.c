@@ -1,7 +1,14 @@
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
 
 // Variabel GLobal
+typedef struct {
+    int Hari;
+    int Bulan;
+    int Tahun;
+} Time;
+
 typedef struct {
     char ID[5];
     char Nama[51];
@@ -9,31 +16,43 @@ typedef struct {
     char Layanan[13];
     float Berat;
     float Biaya;
+    Time Waktu;
 } Data_Transaksi;
 
 // MODUL PROCEDURE
-void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid);
-void Buat_File_data_laundry (void);
-void Input_Data (Data_Transaksi T[], int *n);
-void Simpan_Data (Data_Transaksi T[], int *n, int *status);
-void Bikin_ID (char *id_hasil, int *n);
-void Tampilkan_Menu (void);
-void Menu_Cetak_Data (Data_Transaksi T[], int *n);
-void Opsi_Data_Yang_Akan_Ditampilkan (void);
-void Tampilkan_Jenis_Layanan (void);
-void Tampilkan_Semua (Data_Transaksi T[], int n);
-void Tampilkan_Per_Layanan (Data_Transaksi T[], int n);
-void Tampilkan_Rekap (Data_Transaksi T[], int n);
-void Tampilkan_JenisLayanan_Dan_Harga (float Berat);    
-void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n);
+    // Level 1
+    void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid);
+    void Tampilkan_Menu (void);
+    void Input_Data (Data_Transaksi T[], int *n);
+    void Simpan_Data (Data_Transaksi T[], int *n, int *status);
+    void Menu_Cetak_Data (Data_Transaksi T[], int *n);
+
+    // Level 2
+    void Buat_File_data_laundry (void);
+    void Tampilkan_JenisLayanan_Dan_Harga (float Berat);
+    void Bikin_ID (char *id_hasil, int *n);
+    void Opsi_Data_Yang_Akan_Ditampilkan (void);
+    void Tampilkan_Semua (Data_Transaksi T[], int n);
+    void Tampilkan_Per_Layanan (Data_Transaksi T[], int n);
+    void Tampilkan_Rekap (Data_Transaksi T[], int n);
+    void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n);w
+
+    // Level 3
+    void Tampilkan_Jenis_Layanan (void);                      // Ada di bawah Modul Prosedur Tampilkan_Per_Layanan
 
 // MODUL FUNCTION
-float Biaya (int Jenis_layanan, float Berat);
-int   Nama_Kosong (char Nama[]);
-float Biaya_Operasional_Per_Kg (char Layanan[], int Berat);
-int   Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru); 
-float SUM_data (Data_Transaksi T[], int n, int tipe);
-int   Jumlah_Diskon (Data_Transaksi T[], int n);
+    // Level 1
+
+    // Level 2
+
+    // Level 3
+    float Biaya (int Jenis_layanan, float Berat);             // Ada di bawah Modul Prosedur Input_Data dan Prosedur Tampilkan_JenisLayanan_Dan_Harga
+    float SUM_data (Data_Transaksi T[], int n, int tipe);     // Ada di bawah Modul Prosedur Tampilkan_Rekap
+    int   Jumlah_Diskon (Data_Transaksi T[], int n);          // Ada di bawah Modul Prosedur Tampilkan_Rekap
+
+    //Belum Diposisikan
+    float Biaya_Operasional_Per_Kg (char Layanan[], int Berat);
+    int   Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru);
 
 // PROGRAM UTAMA
 int main(){
@@ -49,6 +68,7 @@ int main(){
             Tampilkan_Menu();
             printf ("Pilihan menu : ");
             scanf (" %d", &pilihan);
+            while (getchar() != '\n');
 
             if (pilihan == 1) {
                 Input_Data (Data, &Jumlah_Riwayat);
@@ -64,29 +84,20 @@ int main(){
             }
 
             if (pilihan != 3){
-                while (getchar() != '\n');
                 printf ("tekan enter untuk kembali ke opsi menu utama\n");
-                getchar();
+                while (getchar() != '\n');
             }
         }
     } else if (!status) {
         printf ("Maaf, aplikasi mengalami kendala\n");
-        while (getchar() != '\n');
         printf ("tekan enter untuk keluar\n");
-        getchar();
+        while (getchar() != '\n');
     }
 
     return 0;
 }
 
 // BODY MODUL PROCEDURE
-void Tampilkan_Menu(){
-    printf("=== MENU APLIKASI LAUNDRY ===\n");
-    printf("1. Input Transaksi\n");
-    printf("2. Cetak Data Laundry\n");
-    printf("3. Keluar\n");
-}
-
 void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid) {
     Data_Transaksi temp;
     FILE *file;
@@ -109,6 +120,13 @@ void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid) {
     }
 }
 
+void Tampilkan_Menu(){
+    printf("=== MENU APLIKASI LAUNDRY ===\n");
+    printf("1. Input Transaksi\n");
+    printf("2. Cetak Data Laundry\n");
+    printf("3. Keluar\n");
+}
+
 void Input_Data (Data_Transaksi T[], int *n) {
     Data_Transaksi temp;
     int Layanan;
@@ -123,14 +141,18 @@ void Input_Data (Data_Transaksi T[], int *n) {
 
         printf ("Nama Pelanggan     : ");
         scanf (" %50[^\n]", temp.Nama);
+        while (getchar() != '\n');
 
         printf ("No. Telepon        : ");
         scanf (" %13[^\n]", temp.Telp);
+        while (getchar() != '\n');
 
         temp.Berat = 0;
         while (temp.Berat <= 0) {
             printf ("Berat Laundry (kg) : ");
             scanf (" %f", &temp.Berat);
+            while (getchar() != '\n');
+            
             if (temp.Berat <= 0) {
                 printf ("Berat harus lebih berat dari 0!\n");
             }
@@ -141,6 +163,7 @@ void Input_Data (Data_Transaksi T[], int *n) {
             Tampilkan_JenisLayanan_Dan_Harga (temp.Berat);
             printf ("Pilihan : ");
             scanf (" %d", &Layanan);
+            while (getchar() != '\n');
 
             if (Layanan >= 1 && Layanan <= 3) {
                 switch (Layanan) {
@@ -168,12 +191,20 @@ void Input_Data (Data_Transaksi T[], int *n) {
         while (Validasi != 'Y' && Validasi != 'N') {
             printf ("Simpan transaksi ini? (Y/N) : ");
             scanf (" %c", &Validasi);
+            while (getchar() != '\n');
 
             if (Validasi != 'Y' && Validasi != 'N') {
                 printf ("Hanya menerima jawaban Y (yes) atau N (no)\n");
             }
         }
     }
+
+    time_t detikMentah = time(NULL);
+    struct tm WaktuSekarang = *localtime(&detikMentah);
+
+    temp.Waktu.Hari = WaktuSekarang.tm_mday;                // Mulai dari 1 sampai 31
+    temp.Waktu.Bulan = WaktuSekarang.tm_mon + 1;            // Mulai dari 0 sampai 11
+    temp.Waktu.Tahun = WaktuSekarang.tm_year + 1900;        // Jumlah tahun sejak 1900
 
     T[*n] = temp;
     (*n)++;
@@ -201,6 +232,7 @@ void Menu_Cetak_Data (Data_Transaksi T[], int *n){
             Opsi_Data_Yang_Akan_Ditampilkan ();
             printf ("Pilihan : ");
             scanf (" %d", &Opsi);
+            while (getchar() != '\n');
 
             if (Opsi == 1){
                 Tampilkan_Semua(T, *n);
@@ -273,7 +305,7 @@ void Tampilkan_Per_Layanan (Data_Transaksi T[], int n){
     while (Layanan < 1 || Layanan > 3) {
         Tampilkan_Jenis_Layanan ();
         printf ("Pilihan : ");
-        scanf (" %d", &Layanan);
+         (" %d", &Layanan);
         if (Layanan < 1 || Layanan > 3) {
             printf ("Layanan tidak tersedia, mohon pilih layanan yang tersedia\n");
         }
