@@ -4,6 +4,13 @@
 
 // Variabel GLobal
 typedef struct {
+    int Major;
+    int Minor;
+    int Patch;
+    char Status[10];
+} Ver;
+
+typedef struct {
     int Hari;
     int Bulan;
     int Tahun;
@@ -21,7 +28,7 @@ typedef struct {
 
 // MODUL PROCEDURE
     // Level 1
-    void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid);
+    void Baca_Riwayat_Data (Data_Transaksi T[], Ver *V, int *n, int *valid);
     void Tampilkan_Menu (void);
     void Input_Data (Data_Transaksi T[], int *n);
     void Simpan_Data (Data_Transaksi T[], int *n, int *status);
@@ -58,12 +65,15 @@ typedef struct {
 
 // PROGRAM UTAMA
 int main(){
+    Ver AppVersion = {1, 0, 0, "Beta"};
+    Ver DataVersion = {0};
+    
     Data_Transaksi Data[999];
     int Jumlah_Riwayat = 0;
     int pilihan = 0;
     int status = 1;
 
-    Baca_Riwayat_Data(Data, &Jumlah_Riwayat, &status);
+    Baca_Riwayat_Data (Data, DataVersion, &Jumlah_Riwayat, &status);
 
     if (status) {
         for (pilihan = 0; pilihan != 3;) {
@@ -100,7 +110,7 @@ int main(){
 }
 
 // BODY MODUL PROCEDURE
-void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid) {
+void Baca_Riwayat_Data (Data_Transaksi T[], Ver *V, int *n, int *valid) {
     Data_Transaksi temp;
     FILE *file;
 
@@ -110,8 +120,9 @@ void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid) {
     file = fopen ("data_laundry.txt", "r");
     if (file == NULL) {
         printf ("File data_laundry.txt belum ada, membuat file baru...\n");
-        Buat_File_data_laundry ();
+        Buat_File_data_laundry (V);
     } else {
+        fscanf (file, "Version : %d.%d.%d.%9[^\n]", &(*V).Major, &(*V).Minor, &(*V).Patch, &(*V).Status);
         while (fscanf (file, " %4[^|] | %50[^|] | %13[^|] | %12[^|] | %f | %f | %d-%d-%d\n", temp.ID, temp.Nama, temp.Telp, temp.Layanan, 
                         &temp.Berat, &temp.Biaya, 
                         &temp.Waktu.Hari, &temp.Waktu.Bulan, &temp.Waktu.Tahun) == 9) {
@@ -251,13 +262,14 @@ void Menu_Cetak_Data (Data_Transaksi T[], int *n){
 }
 
 
-void Buat_File_data_laundry () {
+void Buat_File_data_laundry (Ver *V) {
     FILE *file;
     file = fopen ("data_laundry.txt", "w");
 
     if (file == NULL) {
         printf("error: Gagal membuat file data_laundry\n");
     } else {
+        fprintf (file, "Version : %d.%d.%d.%s\n", (*V).Major, (*V).Minor, (*V).Patch, (*V).Status);
         fclose(file);
     }
 }
