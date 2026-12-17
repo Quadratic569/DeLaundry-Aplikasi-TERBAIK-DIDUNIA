@@ -97,7 +97,7 @@ Kamus Data
       F.S.: Jumlah pelanggan yang mendapatkan diskon sudah diketahui
       }
 
-      function Biaya_Operasional (input Layanan : string, input Berat : real) → real
+      function Biaya_Operasional_Per_Kg (input Layanan : string, input Berat : real) → real
       {Penanggung Jawab : Adika Ramadhan Putra}
       {Menghitung biaya operasional satu transaksi
       I.S.: Jenis layanan dan berat cucian diketahui
@@ -470,8 +470,8 @@ Body Jumlah_Diskon
          → Hasil
       end function
 
-Body Modul Biaya_Operasional
-   function Biaya_Operasional (input Layanan : string, input Berat : real) → real
+Body Modul Biaya_Operasional_Per_Kg
+   function Biaya_Operasional_Per_Kg (input Layanan : string, input Berat : real) → real
    {Penanggung Jawab : Adika Ramadhan Putra}
    {Menghitung biaya operasional satu transaksi
    I.S.: Jenis layanan dan berat cucian diketahui
