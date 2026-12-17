@@ -502,6 +502,40 @@ Body Modul Tampilkan Laba
    }
 
    Kamus Data
-      
-
+      Nama_Layanan : array[1..3] of string
+      Pendapatan   : array[1..3] of real
+      Operasional  : array[1..3] of real
+      Total_Laba   : real
+      i, j         : integer
  
+Algoritma
+      begin
+         Nama_Layanan[1] ← "Cuci Kering"
+         Nama_Layanan[2] ← "Cuci Setrika"
+         Nama_Layanan[3] ← "Express"
+         Total_Laba ← 0
+
+         for j ← 1 to 3 do
+            Pendapatan[j] ← 0
+            Operasional[j] ← 0
+         endfor
+
+         for i ← 1 to n do
+            for j ← 1 to 3 do
+               if T[i].Layanan = Nama_Layanan[j] then
+                  Pendapatan[j] ← Pendapatan[j] + T[i].Biaya
+                  Operasional[j] ← Operasional[j] + Biaya_Operasional (T[i].Layanan, T[i].Berat)
+               endif
+            endfor
+         endfor
+
+         write (layar) "=== LAPORAN LABA BERSIH PER LAYANAN ===\n"
+         for j ← 1 to 3 do
+            write (layar) "Layanan           : ", Nama_Layanan[j], "\n"
+            write (layar) "Pendapatan        : Rp ", Pendapatan[j], "\n"
+            write (layar) "Biaya Operasional : Rp ", Operasional[j], "\n"
+            write (layar) "Laba Bersih       : Rp ", Pendapatan[j] - Operasional[j], "\n\n"
+            Total_Laba ← Total_Laba + Pendapatan[j] - Operasional[j]
+         endfor
+         write (layar) "Total Laba Bersih : Rp ", Total_Laba, "\n"
+      end procedure
