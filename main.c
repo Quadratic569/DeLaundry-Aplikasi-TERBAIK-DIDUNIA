@@ -35,7 +35,7 @@ typedef struct {
     void Tampilkan_Semua (Data_Transaksi T[], int n);
     void Tampilkan_Per_Layanan (Data_Transaksi T[], int n);
     void Tampilkan_Rekap (Data_Transaksi T[], int n);
-    void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n);w
+    void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n);
 
     // Level 3
     void Tampilkan_Jenis_Layanan (void);                      // Ada di bawah Modul Prosedur Tampilkan_Per_Layanan
@@ -110,9 +110,7 @@ void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid) {
         printf ("File data_laundry.txt belum ada, membuat file baru...\n");
         Buat_File_data_laundry ();
     } else {
-        while (fscanf (file, " %4[^|] | %50[^|] | %13[^|] | %12[^|] | %f | %f\n",
-                       temp.ID, temp.Nama, temp.Telp, temp.Layanan,
-                       &temp.Berat, &temp.Biaya) == 6) {
+        while (fscanf (file, " %4[^|] | %50[^|] | %13[^|] | %12[^|] | %f | %f | %d-%d-%d\n", temp.ID, temp.Nama, temp.Telp, temp.Layanan, &temp.Berat, &temp.Biaya, &temp.Waktu.Hari, &temp.Waktu.Bulan, &temp.Waktu.Tahun) == 9) {
             T[*n] = temp;
             (*n)++;
         }
@@ -217,7 +215,7 @@ void Simpan_Data (Data_Transaksi T[], int *n, int *status) {
         printf ("error: Gagal membuka file data_laundry.txt\n");
         *status = 0;
     } else {
-        fprintf (file, "%s|%s|%s|%s|%.3f|%.0f\n", T[*n - 1].ID, T[*n - 1].Nama, T[*n - 1].Telp, T[*n - 1].Layanan, T[*n - 1].Berat, T[*n - 1].Biaya);
+        fprintf (file, "%s|%s|%s|%s|%.3f|%.0f|%02d-%02d-%04d\n", T[*n - 1].ID, T[*n - 1].Nama, T[*n - 1].Telp, T[*n - 1].Layanan, T[*n - 1].Berat, T[*n - 1].Biaya, T[*n - 1].Waktu.Hari, T[*n - 1].Waktu.Bulan, T[*n - 1].Waktu.Tahun);
         fclose(file);
         *status = 1;
     }
@@ -305,7 +303,7 @@ void Tampilkan_Per_Layanan (Data_Transaksi T[], int n){
     while (Layanan < 1 || Layanan > 3) {
         Tampilkan_Jenis_Layanan ();
         printf ("Pilihan : ");
-         (" %d", &Layanan);
+        scanf(" %d", &Layanan);
         if (Layanan < 1 || Layanan > 3) {
             printf ("Layanan tidak tersedia, mohon pilih layanan yang tersedia\n");
         }
