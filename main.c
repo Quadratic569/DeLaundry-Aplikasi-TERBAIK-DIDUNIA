@@ -33,6 +33,7 @@ typedef struct {
     void Input_Data (Data_Transaksi T[], int *n);
     void Simpan_Data (Data_Transaksi T[], int *n, int *status);
     void Menu_Cetak_Data (Data_Transaksi T[], int *n);
+    void Menu_InfoApp (Ver *VActual);
 
     // Level 2
     void Buat_File_data_laundry (Ver *VActual);
@@ -76,7 +77,7 @@ int main(){
     Baca_Riwayat_Data (&AppVersion, &DataVersion, Data, &Jumlah_Riwayat, &status);
 
     if (status) {
-        for (pilihan = 0; pilihan != 3;) {
+        for (pilihan = 0; pilihan != 4;) {
             Tampilkan_Menu();
             printf ("Pilihan menu : ");
             scanf (" %d", &pilihan);
@@ -91,12 +92,14 @@ int main(){
                 }
             } else if (pilihan == 2) {
                 Menu_Cetak_Data (Data, &Jumlah_Riwayat);
-            } else if (pilihan != 3) {
+            } else if (pilihan == 3) {
+                Menu_InfoApp (&AppVersion);
+            } else if (pilihan != 4) {
                 printf ("Opsi tersebut tidak tersedia\n");
             }
 
-            if (pilihan != 3){
-                printf ("tekan enter untuk kembali ke opsi menu utama\n");
+            if (pilihan != 4){
+                printf ("Tekan enter untuk kembali ke opsi menu utama\n");
                 while (getchar() != '\n');
             }
         }
@@ -137,7 +140,8 @@ void Tampilkan_Menu(){
     printf("=== MENU APLIKASI LAUNDRY ===\n");
     printf("1. Input Transaksi\n");
     printf("2. Cetak Data Laundry\n");
-    printf("3. Keluar\n");
+    printf("3. About\n");
+    printf("4. Keluar\n");
 }
 
 void Input_Data (Data_Transaksi T[], int *n) {
@@ -261,6 +265,16 @@ void Menu_Cetak_Data (Data_Transaksi T[], int *n){
     }
 }
 
+void Menu_InfoApp (Ver *VActual) {
+    printf ("\n");
+    printf ("=== Tentang Aplikasi ===\n");
+    printf ("Program Kasir Laundry v%d.%d.%d (%s)\n", (*VActual).Major, (*VActual).Minor, (*VActual).Patch, (*VActual).Status);
+    printf ("Developer :\n");
+    printf ("1. Adika Ramadhan Putra\n");
+    printf ("2. Fairuz Khalil Azmi\n");
+    printf ("3. Naufal Luthfi Abdillah\n");
+    printf ("© 2026 - Kelompok aKU TeRBaIK oRAnG dIDuNIa\n\n");
+}
 
 void Buat_File_data_laundry (Ver *VActual) {
     FILE *file;
