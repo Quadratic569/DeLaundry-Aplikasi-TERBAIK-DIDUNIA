@@ -3,6 +3,8 @@
 #include <time.h>
 
 // Variabel GLobal
+#define MaksData 999
+
 typedef struct {
     int Major;
     int Minor;
@@ -29,7 +31,7 @@ typedef struct {
 // MODUL PROCEDURE
     // Level 1
     void Baca_Riwayat_Data (Ver *VActual, Ver *V, Data_Transaksi T[], int *n, int *valid);
-    void Tampilkan_Menu (void);
+    void Tampilkan_Menu (int *KondisiMemori);
     void Input_Data (Data_Transaksi T[], int *n);
     void Simpan_Data (Data_Transaksi T[], int *n, int *status);
     void Menu_Cetak_Data (Data_Transaksi T[], int *n);
@@ -69,26 +71,37 @@ int main(){
     Ver AppVersion = {1, 0, 0, "Beta"};
     Ver DataVersion = {0};
     
-    Data_Transaksi Data[999];
+    Data_Transaksi Data[MaksData];
     int Jumlah_Riwayat = 0;
     int pilihan = 0;
     int status = 1;
+    int MemoriPenuh;
 
     Baca_Riwayat_Data (&AppVersion, &DataVersion, Data, &Jumlah_Riwayat, &status);
 
     if (status) {
         for (pilihan = 0; pilihan != 4;) {
-            Tampilkan_Menu();
+            if (Jumlah_Riwayat < MaksData) {
+                MemoriPenuh = 0;
+            } else {
+                MemoriPenuh = 1;
+            }
+            
+            Tampilkan_Menu(&MemoriPenuh);
             printf ("Pilihan menu : ");
             scanf (" %d", &pilihan);
             while (getchar() != '\n');
 
             if (pilihan == 1) {
-                Input_Data (Data, &Jumlah_Riwayat);
-                Simpan_Data (Data, &Jumlah_Riwayat, &status);
-                if (status == 0) {
-                    printf ("error: Gagal menyimpan data ke file data_laundry.txt\n");
-                    status = 1;
+                if (!MemoriPenuh) {
+                    Input_Data (Data, &Jumlah_Riwayat);
+                    Simpan_Data (Data, &Jumlah_Riwayat, &status);
+                    if (status == 0) {
+                        printf ("error: Gagal menyimpan data ke file data_laundry.txt\n");
+                        status = 1;
+                    }
+                } else {
+                    printf ("Maaf, data_laundry.txt mencapai batas maksimal\n");
                 }
             } else if (pilihan == 2) {
                 Menu_Cetak_Data (Data, &Jumlah_Riwayat);
@@ -107,6 +120,7 @@ int main(){
         printf ("Maaf, aplikasi mengalami kendala\n");
         printf ("tekan enter untuk keluar\n");
         while (getchar() != '\n');
+        return 1;
     }
 
     return 0;
@@ -136,9 +150,9 @@ void Baca_Riwayat_Data (Ver *VActual, Ver *V, Data_Transaksi T[], int *n, int *v
     }
 }
 
-void Tampilkan_Menu(){
+void Tampilkan_Menu(int *KondisiMemori){
     printf("=== MENU APLIKASI LAUNDRY ===\n");
-    printf("1. Input Transaksi\n");
+    printf("1. Input Transaksi %s\n", (*KondisiMemori) ? "Maaf, kapasitas data_laundry.txt sudah penuh" : "");
     printf("2. Cetak Data Laundry\n");
     printf("3. About\n");
     printf("4. Keluar\n");
