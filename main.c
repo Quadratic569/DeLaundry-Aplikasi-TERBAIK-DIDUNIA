@@ -45,15 +45,16 @@ typedef struct {
     // Level 1
 
     // Level 2
+    int Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru); // Ada di bawah Modul Prosedur Input_Data
 
     // Level 3
     float Biaya (int Jenis_layanan, float Berat);             // Ada di bawah Modul Prosedur Input_Data dan Prosedur Tampilkan_JenisLayanan_Dan_Harga
     float SUM_data (Data_Transaksi T[], int n, int tipe);     // Ada di bawah Modul Prosedur Tampilkan_Rekap
-    int   Jumlah_Diskon (Data_Transaksi T[], int n);          // Ada di bawah Modul Prosedur Tampilkan_Rekap
+    int umlah_Diskon (Data_Transaksi T[], int n);          // Ada di bawah Modul Prosedur Tampilkan_Rekap
 
     //Belum Diposisikan
     float Biaya_Operasional_Per_Kg (char Layanan[], int Berat);
-    int   Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru);
+
 
 // PROGRAM UTAMA
 int main(){
@@ -111,7 +112,9 @@ void Baca_Riwayat_Data (Data_Transaksi T[], int *n, int *valid) {
         printf ("File data_laundry.txt belum ada, membuat file baru...\n");
         Buat_File_data_laundry ();
     } else {
-        while (fscanf (file, " %4[^|] | %50[^|] | %13[^|] | %12[^|] | %f | %f | %d-%d-%d\n", temp.ID, temp.Nama, temp.Telp, temp.Layanan, &temp.Berat, &temp.Biaya, &temp.Waktu.Hari, &temp.Waktu.Bulan, &temp.Waktu.Tahun) == 9) {
+        while (fscanf (file, " %4[^|] | %50[^|] | %13[^|] | %12[^|] | %f | %f | %d-%d-%d\n", temp.ID, temp.Nama, temp.Telp, temp.Layanan, 
+                        &temp.Berat, &temp.Biaya, 
+                        &temp.Waktu.Hari, &temp.Waktu.Bulan, &temp.Waktu.Tahun) == 9) {
             T[*n] = temp;
             (*n)++;
         }
@@ -281,20 +284,20 @@ void Tampilkan_JenisLayanan_Dan_Harga (float Berat) {
 
 void Tampilkan_Semua (Data_Transaksi T[], int n){
     int i;
-    printf ("==============================================================================\n");
-    printf ("                              LAPORAN LAUNDRY\n");
-    printf ("==============================================================================\n");
-    printf ("%-5s %-20s %-14s %-13s %8s %12s\n",
-            "ID", "Nama", "Nomor Telepon", "Layanan", "Berat", "Biaya");
-    printf ("------------------------------------------------------------------------------\n");
+    printf ("=========================================================================================\n");
+    printf ("                                    LAPORAN LAUNDRY\n");
+    printf ("=========================================================================================\n");
+    printf ("%-5s %-20s %-14s %-13s %8s %12s %02d-%02d-%04d\n",
+            "ID", "Nama", "Nomor Telepon", "Layanan", "Berat", "Biaya", "Tanggal");
+    printf ("-----------------------------------------------------------------------------------------\n");
 
     for (i = 0; i < n; i++) {
-        printf ("%-5s %-20s %-14s %-13s %5.1f kg Rp %9.0f\n",
+        printf ("%-5s %-20s %-14s %-13s %5.1f kg Rp %9.0f %02d-%02d-%04d\n",
                 T[i].ID, T[i].Nama, T[i].Telp, T[i].Layanan,
-                T[i].Berat, T[i].Biaya);
+                T[i].Berat, T[i].Biaya, T[i].Waktu.Hari, T[i].Waktu.Bulan, T[i].Waktu.Tahun);
     }
 
-    printf ("------------------------------------------------------------------------------\n");
+    printf ("-----------------------------------------------------------------------------------------\n");
 }
 
 void Tampilkan_Per_Layanan (Data_Transaksi T[], int n){
@@ -374,7 +377,13 @@ void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n){
 }
 
 void Ambil_Waktu (TIme *W){
-    
+    detikMentah = time(NULL);
+    WaktuSekarang = *localtime (&detikMentah);
+    temp.Waktu.Hari  = WaktuSekarang.tm_mday;
+    temp.Waktu.Bulan = WaktuSekarang.tm_mon + 1;
+    temp.Waktu.Tahun = WaktuSekarang.tm_year + 1900;
+    printf ("Tanggal            : %02d-%02d-%04d\n",
+            temp.Waktu.Hari, temp.Waktu.Bulan, temp.Waktu.Tahun);
 }
 
 // BODY MODUL FUNCTION
@@ -435,7 +444,17 @@ int Jumlah_Diskon (Data_Transaksi T[], int n) {
 }
 
 int Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru){
+    int i;
+    int hasil = 0;
 
+    for(i = 0; i < n; i++){
+        if(strcmp (T[i].Nama, Baru.Nama) == 0 && strcmp (T[i].Telp, Baru.Telp) == 0 && strcmp (T[i].Layanan, Baru.Layanan) == 0 && T[i].Berat == Baru.Berat && T[i].Waktu.Hari == Baru.Waktu.Hari 
+            && T[i].Waktu.Bulan == Baru.Waktu.Bulan &&
+            T[i].Waktu.Tahun == Baru.Waktu.Tahun){
+                hasil = 1;
+            }
+    }
+    return hasil;
 }
 
 float Biaya_Operasional_Per_Kg (char Layanan[], int Berat){
