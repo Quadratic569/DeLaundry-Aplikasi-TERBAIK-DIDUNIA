@@ -185,7 +185,9 @@ void Input_Data (Data_Transaksi T[], int *n) {
         printf ("Total Biaya       : %.0f\n", temp.Biaya);
 
         Bikin_ID (temp.ID, n);
+        Ambil_Waktu (&temp.Waktu);
         printf ("ID Transaksi      : %s\n", temp.ID);
+        printf ("Tanggal           : %02d-%02d-%04d\n",temp.Waktu.Hari, temp.Waktu.Bulan, temp.Waktu.Tahun);
 
         while (Validasi != 'Y' && Validasi != 'N') {
             printf ("Simpan transaksi ini? (Y/N) : ");
