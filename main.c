@@ -49,11 +49,11 @@ typedef struct {
     // Level 3
     float Biaya (int Jenis_layanan, float Berat);             // Ada di bawah Modul Prosedur Input_Data dan Prosedur Tampilkan_JenisLayanan_Dan_Harga
     float SUM_data (Data_Transaksi T[], int n, int tipe);     // Ada di bawah Modul Prosedur Tampilkan_Rekap
-    int umlah_Diskon (Data_Transaksi T[], int n);   // Ada di bawah Modul Prosedur Tampilkan_Rekap
+    int Jumlah_Diskon (Data_Transaksi T[], int n);   // Ada di bawah Modul Prosedur Tampilkan_Rekap
     Time Ambil_Waktu (void);
 
     //Belum Diposisikan
-    float Biaya_Operasional_Per_Kg (char Layanan[], int Berat);
+    float Biaya_Operasional_Per_Kg (char Layanan[], float Berat);
 
 
 // PROGRAM UTAMA
@@ -76,7 +76,7 @@ int main(){
                 Input_Data (Data, &Jumlah_Riwayat);
                 Simpan_Data (Data, &Jumlah_Riwayat, &status);
                 if (status == 0) {
-                    printf ("error: Gagal menympan data ke file data_laundry.txt\n");
+                    printf ("error: Gagal menyimpan data ke file data_laundry.txt\n");
                     status = 1;
                 }
             } else if (pilihan == 2) {
@@ -136,7 +136,6 @@ void Input_Data (Data_Transaksi T[], int *n) {
     char Validasi = 0;
 
     while (Validasi != 'Y') {
-        fflush(stdin);
         Valid = 0;
         Validasi = 0;
         printf ("Input...\n");
@@ -257,7 +256,7 @@ void Buat_File_data_laundry () {
     file = fopen ("data_laundry.txt", "w");
 
     if (file == NULL) {
-        printf("error: Gagal membuat file data_laundry");
+        printf("error: Gagal membuat file data_laundry\n");
     } else {
         fclose(file);
     }
@@ -364,7 +363,7 @@ void Tampilkan_Rekap (Data_Transaksi T[], int n){
 
 void Tampilkan_Jenis_Layanan () {
     printf ("==============================================\n");
-    printf ("   Pilih Jenis Layananan Yang Ingin Dicetak\n");
+    printf ("    Pilih Jenis Layanan Yang Ingin Dicetak\n");
     printf ("==============================================\n");
     printf (" 1. Cuci Kering\n");
     printf (" 2. Cuci Setrika\n");
@@ -484,7 +483,7 @@ int Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru){
     return hasil;
 }
 
-float Biaya_Operasional_Per_Kg (char Layanan[], int Berat){
+float Biaya_Operasional_Per_Kg (char Layanan[], float Berat){
     float Tarif_Ops = 0;
 
     if (strcmp (Layanan, "Cuci Kering") == 0) {
