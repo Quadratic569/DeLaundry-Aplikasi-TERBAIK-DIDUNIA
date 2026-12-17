@@ -28,14 +28,14 @@ typedef struct {
 
 // MODUL PROCEDURE
     // Level 1
-    void Baca_Riwayat_Data (Data_Transaksi T[], Ver *V, int *n, int *valid);
+    void Baca_Riwayat_Data (Ver *VActual, Ver *V, Data_Transaksi T[], int *n, int *valid);
     void Tampilkan_Menu (void);
     void Input_Data (Data_Transaksi T[], int *n);
     void Simpan_Data (Data_Transaksi T[], int *n, int *status);
     void Menu_Cetak_Data (Data_Transaksi T[], int *n);
 
     // Level 2
-    void Buat_File_data_laundry (Ver *V);
+    void Buat_File_data_laundry (Ver *VActual);
     void Tampilkan_JenisLayanan_Dan_Harga (float Berat);
     void Bikin_ID (char *id_hasil, int *n);
     void Opsi_Data_Yang_Akan_Ditampilkan (void);
@@ -45,7 +45,7 @@ typedef struct {
     void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n);
 
     // Level 3
-    void Tampilkan_Jenis_Layanan (void); // Ada di bawah Modul Prosedur Tampilkan_Per_Layanan
+    void Tampilkan_Jenis_Layanan (void);                        // Ada di bawah Modul Prosedur Tampilkan_Per_Layanan
 
 // MODUL FUNCTION
     // Level 1
@@ -54,9 +54,9 @@ typedef struct {
     int Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru); // Ada di bawah Modul Prosedur Input_Data
 
     // Level 3
-    float Biaya (int Jenis_layanan, float Berat);             // Ada di bawah Modul Prosedur Input_Data dan Prosedur Tampilkan_JenisLayanan_Dan_Harga
-    float SUM_data (Data_Transaksi T[], int n, int tipe);     // Ada di bawah Modul Prosedur Tampilkan_Rekap
-    int Jumlah_Diskon (Data_Transaksi T[], int n);   // Ada di bawah Modul Prosedur Tampilkan_Rekap
+    float Biaya (int Jenis_layanan, float Berat);               // Ada di bawah Modul Prosedur Input_Data dan Prosedur Tampilkan_JenisLayanan_Dan_Harga
+    float SUM_data (Data_Transaksi T[], int n, int tipe);       // Ada di bawah Modul Prosedur Tampilkan_Rekap
+    int Jumlah_Diskon (Data_Transaksi T[], int n);              // Ada di bawah Modul Prosedur Tampilkan_Rekap
     Time Ambil_Waktu (void);
 
     //Belum Diposisikan
@@ -73,7 +73,7 @@ int main(){
     int pilihan = 0;
     int status = 1;
 
-    Baca_Riwayat_Data (Data, &DataVersion, &Jumlah_Riwayat, &status);
+    Baca_Riwayat_Data (&AppVersion, &DataVersion, Data, &Jumlah_Riwayat, &status);
 
     if (status) {
         for (pilihan = 0; pilihan != 3;) {
@@ -110,7 +110,7 @@ int main(){
 }
 
 // BODY MODUL PROCEDURE
-void Baca_Riwayat_Data (Data_Transaksi T[], Ver *V, int *n, int *valid) {
+void Baca_Riwayat_Data (Ver *VActual, Ver *V, Data_Transaksi T[], int *n, int *valid) {
     Data_Transaksi temp;
     FILE *file;
 
@@ -120,7 +120,7 @@ void Baca_Riwayat_Data (Data_Transaksi T[], Ver *V, int *n, int *valid) {
     file = fopen ("data_laundry.txt", "r");
     if (file == NULL) {
         printf ("File data_laundry.txt belum ada, membuat file baru...\n");
-        Buat_File_data_laundry (V);
+        Buat_File_data_laundry (VActual);
     } else {
         fscanf (file, "Version : %d.%d.%d.%9[^\n]", &(*V).Major, &(*V).Minor, &(*V).Patch, &(*V).Status);
         while (fscanf (file, " %4[^|] | %50[^|] | %13[^|] | %12[^|] | %f | %f | %d-%d-%d\n", temp.ID, temp.Nama, temp.Telp, temp.Layanan, 
@@ -262,14 +262,14 @@ void Menu_Cetak_Data (Data_Transaksi T[], int *n){
 }
 
 
-void Buat_File_data_laundry (Ver *V) {
+void Buat_File_data_laundry (Ver *VActual) {
     FILE *file;
     file = fopen ("data_laundry.txt", "w");
 
     if (file == NULL) {
         printf("error: Gagal membuat file data_laundry\n");
     } else {
-        fprintf (file, "Version : %d.%d.%d.%s\n", (*V).Major, (*V).Minor, (*V).Patch, (*V).Status);
+        fprintf (file, "Version : %d.%d.%d.%s\n", (*VActual).Major, (*VActual).Minor, (*VActual).Patch, (*VActual).Status);
         fclose(file);
     }
 }
@@ -307,6 +307,9 @@ void Tampilkan_Semua (Data_Transaksi T[], int n){
     }
 
     printf ("-----------------------------------------------------------------------------------------\n");
+
+    printf ("Tekan enter untuk kembali\n");
+    while (getchar() != '\n');
 }
 
 void Tampilkan_Per_Layanan (Data_Transaksi T[], int n){
@@ -369,7 +372,8 @@ void Tampilkan_Rekap (Data_Transaksi T[], int n){
     printf ("Total Berat Cucian : %.2f kg\n", SUM_data (T, n, 1));
     printf ("Transaksi Diskon   : %d Pelanggan\n", Jumlah_Diskon (T, n));
     printf ("Total Pendapatan   : Rp %.0f\n", SUM_data (T, n, 2));
-    printf ("tekan enter untuk kembali\n");
+    
+    printf ("Tekan enter untuk kembali\n");
     while (getchar() != '\n');
 }
 
