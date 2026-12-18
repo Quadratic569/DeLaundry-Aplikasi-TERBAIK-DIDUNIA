@@ -130,6 +130,7 @@ int main(){
 void Baca_Riwayat_Data (Ver *VActual, Ver *V, Data_Transaksi T[], int *n, int *valid) {
     Data_Transaksi temp;
     FILE *file;
+    int PemeriksaanScanFile = 0;
 
     *n = 0;
     *valid = 1;
@@ -140,12 +141,25 @@ void Baca_Riwayat_Data (Ver *VActual, Ver *V, Data_Transaksi T[], int *n, int *v
         Buat_File_data_laundry (VActual);
     } else {
         fscanf (file, "Version : %d.%d.%d.%9[^\n]", &(*V).Major, &(*V).Minor, &(*V).Patch, (*V).Status);
-        while (fscanf (file, " %4[^|] | %50[^|] | %13[^|] | %12[^|] | %f | %f | %d-%d-%d\n", temp.ID, temp.Nama, temp.Telp, temp.Layanan, 
+        while ((*n < MaksData) && (PemeriksaanScanFile = fscanf (file, " %4[^|] | %50[^|] | %13[^|] | %12[^|] | %f | %f | %d-%d-%d\n", temp.ID, temp.Nama, temp.Telp, temp.Layanan, 
                         &temp.Berat, &temp.Biaya, 
-                        &temp.Waktu.Hari, &temp.Waktu.Bulan, &temp.Waktu.Tahun) == 9) {
+                        &temp.Waktu.Hari, &temp.Waktu.Bulan, &temp.Waktu.Tahun)) == 9) {
             T[*n] = temp;
             (*n)++;
         }
+
+        if (PemeriksaanScanFile != 9 && !feof(file)) {
+            *valid = 0;
+            printf ("Peringatan: Format data pada file rusak atau tidak sesuai pada transaksi ke-%d!\n", *n + 1);
+        } else if (*n >= MaksData) {
+            int check;
+
+            while ((check = fgetc(file)) != EOF && isspace(check));
+            if (check != EOF) {
+                printf("Peringatan: Kapasitas memori penuh, sebagian data di file tidak dimuat.\n");
+            }
+        }
+        
         fclose (file);
     }
 }
