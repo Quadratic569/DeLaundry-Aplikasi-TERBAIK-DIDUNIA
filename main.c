@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+#include <ctype.h>
 
 // Variabel GLobal
 #define MaksData 999
@@ -89,7 +90,7 @@ int main(){
             
             Tampilkan_Menu(&MemoriPenuh);
             printf ("Pilihan menu : ");
-            scanf (" %d", &pilihan);
+            scanf ("%d", &pilihan);
             while (getchar() != '\n');
 
             if (pilihan == 1) {
@@ -108,7 +109,7 @@ int main(){
             } else if (pilihan == 3) {
                 Menu_InfoApp (&AppVersion);
             } else if (pilihan != 4) {
-                printf ("Opsi tersebut tidak tersedia\n");
+                printf ("Mohon pilih opsi yang tersedia!\n");
             }
 
             if (pilihan != 4){
@@ -173,7 +174,7 @@ void Tampilkan_Menu(int *KondisiMemori){
 }
 
 void Input_Data (Data_Transaksi T[], int *n) {
-    Data_Transaksi temp;
+    Data_Transaksi temp = {0};
     int Layanan;
     int Valid;
     char Validasi = 0;
@@ -183,13 +184,22 @@ void Input_Data (Data_Transaksi T[], int *n) {
         Validasi = 0;
         printf ("Input...\n");
 
-        printf ("Nama Pelanggan     : ");
-        scanf (" %50[^\n]", temp.Nama);
-        while (getchar() != '\n');
+        while (temp.Nama[0] == 0) {
+            printf ("Nama Pelanggan     : ");
+            scanf ("%50[^\n]", temp.Nama);
+            while (getchar() != '\n');
+
+            if (temp.Nama[0] == 0) {
+                printf ("Nama harus diisi!\n");
+            }
+        }
 
         printf ("No. Telepon        : ");
-        scanf (" %13[^\n]", temp.Telp);
+        scanf ("%13[^\n]", temp.Telp);
         while (getchar() != '\n');
+        if (temp.Telp[0] == 0) {
+            temp.Telp[0] = '-';
+        }
 
         temp.Berat = 0;
         while (temp.Berat <= 0) {
