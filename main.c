@@ -33,7 +33,7 @@ typedef struct {
     // Level 1
     void Baca_Riwayat_Data (Ver *VActual, Ver *V, Data_Transaksi T[], int *n, int *valid);
     void Tampilkan_Menu (int *KondisiMemori);
-    void Input_Data (Data_Transaksi T[], int *n);
+    void Input_Data (Data_Transaksi T[], int *n, int *batal);
     void Simpan_Data (Data_Transaksi T[], int *n, int *status);
     void Menu_Cetak_Data (Data_Transaksi T[], int *n);
     void Menu_InfoApp (Ver *VActual);
@@ -76,6 +76,7 @@ int main(){
     int Jumlah_Riwayat = 0;
     int pilihan = 0;
     int status = 1;
+    int batal = 0;
     int MemoriPenuh;
 
     Baca_Riwayat_Data (&AppVersion, &DataVersion, Data, &Jumlah_Riwayat, &status);
@@ -95,11 +96,14 @@ int main(){
 
             if (pilihan == 1) {
                 if (!MemoriPenuh) {
-                    Input_Data (Data, &Jumlah_Riwayat);
-                    Simpan_Data (Data, &Jumlah_Riwayat, &status);
-                    if (status == 0) {
-                        printf ("error: Gagal menyimpan data ke file data_laundry.txt\n");
-                        status = 1;
+                    batal = 0;
+                    Input_Data (Data, &Jumlah_Riwayat, &batal);
+                    if (!batal) {
+                        Simpan_Data (Data, &Jumlah_Riwayat, &status);
+                        if (status == 0) {
+                            printf ("error: Gagal menyimpan data ke file data_laundry.txt\n");
+                            status = 1;
+                        }
                     }
                 } else {
                     printf ("Maaf, data_laundry.txt mencapai batas maksimal\n");
@@ -173,13 +177,13 @@ void Tampilkan_Menu(int *KondisiMemori){
     printf("4. Keluar\n");
 }
 
-void Input_Data (Data_Transaksi T[], int *n) {
+void Input_Data (Data_Transaksi T[], int *n, int *batal) {
     Data_Transaksi temp = {0};
     int Layanan;
     int Valid;
     char Validasi = 0;
 
-    while (Validasi != 'Y') {
+    while (Validasi != 'Y' && Validasi != 'C') {
         Valid = 0;
         Validasi = 0;
         printf ("Input...\n");
@@ -248,18 +252,23 @@ void Input_Data (Data_Transaksi T[], int *n) {
             printf ("Peringatan: transaksi yang sama sudah diinput hari ini!\n");
         }
 
-        while (Validasi != 'Y' && Validasi != 'N') {
-            printf ("Simpan transaksi ini? (Y/N) : ");
+        while (Validasi != 'Y' && Validasi != 'N' && Validasi != 'C') {
+            printf ("Simpan transaksi ini? Y/N/C : ");
             scanf (" %c", &Validasi);
             while (getchar() != '\n');
 
-            if (Validasi != 'Y' && Validasi != 'N') {
-                printf ("Hanya menerima jawaban Y (yes) atau N (no)\n");
+            if (Validasi != 'Y' && Validasi != 'N' && Validasi != 'C') {
+                printf ("Hanya menerima jawaban Y (Yes), N (No), atau C (Cancle)\n");
             }
         }
     }
-    T[*n] = temp;
-    (*n)++;
+
+    if (Validasi == 'Y') {
+        T[*n] = temp;
+        (*n)++;
+    } else if (Validasi == 'C') {
+        *batal = 1;
+    }
 }
 
 void Simpan_Data (Data_Transaksi T[], int *n, int *status) {
