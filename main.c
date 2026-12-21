@@ -570,9 +570,7 @@ int Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru){
             selisih = selisih * -1;
         }
         
-        if(strcmp (T[i].Nama, Baru.Nama) == 0 && strcmp (T[i].Telp, Baru.Telp) == 0 && strcmp (T[i].Layanan, Baru.Layanan) == 0 && selisih < 0.001 && T[i].Berat == Baru.Berat && T[i].Waktu.Hari == Baru.Waktu.Hari 
-            && T[i].Waktu.Bulan == Baru.Waktu.Bulan &&
-            T[i].Waktu.Tahun == Baru.Waktu.Tahun){
+        if(strcmp (T[i].Nama, Baru.Nama) == 0 && strcmp (T[i].Telp, Baru.Telp) == 0 && strcmp (T[i].Layanan, Baru.Layanan) == 0 && selisih < 0.001 && T[i].Waktu.Hari == Baru.Waktu.Hari{
                 hasil = 1;
             }
     }
