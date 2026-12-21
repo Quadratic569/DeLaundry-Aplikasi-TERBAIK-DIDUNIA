@@ -161,7 +161,7 @@ void Baca_Riwayat_Data (Ver *VActual, Ver *V, Data_Transaksi T[], int *n, int *v
             (*n)++;
         }
 
-        if (PemeriksaanScanFile != 9 && !feof(file)) {
+        if ((PemeriksaanScanFile != 9 && !feof(file)) || PemeriksaanScanFile != 9) {
             *valid = 0;
             printf ("Peringatan: Format data pada file rusak atau tidak sesuai pada transaksi ke-%d!\n", *n + 1);
         } else if (*n >= MaksData) {
@@ -179,7 +179,7 @@ void Baca_Riwayat_Data (Ver *VActual, Ver *V, Data_Transaksi T[], int *n, int *v
 
 void Tampilkan_Menu(int *KondisiMemori){
     printf("=== MENU APLIKASI LAUNDRY ===\n");
-    printf("1. Input Transaksi %s\n", (*KondisiMemori) ? "Maaf, kapasitas data_laundry.txt sudah penuh" : "");
+    printf("1. Input Transaksi %s\n", (*KondisiMemori) ? "(Maaf, kapasitas data_laundry.txt sudah penuh)" : "");
     printf("2. Cetak Data Laundry\n");
     printf("3. About\n");
     printf("4. Keluar\n");
