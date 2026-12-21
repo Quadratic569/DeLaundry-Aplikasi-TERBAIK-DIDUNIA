@@ -92,7 +92,7 @@ int main(){
             }
             
             Tampilkan_Menu(&MemoriPenuh);
-            Tampilkan_Tanggal(void);
+            Tampilkan_Tanggal();
             printf ("Pilihan menu : ");
             scanf ("%d", &pilihan);
             while (getchar() != '\n');
