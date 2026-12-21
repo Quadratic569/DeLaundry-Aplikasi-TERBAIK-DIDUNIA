@@ -12,11 +12,27 @@ I.S.:
    - Data dan total biaya transaksi baru belum dihitung/ditampilkan.
 F.S.:
    - Data transaksi yang sudah ada dan transaksi baru yang valid telah diproses
-   - Seluruh data transaksi telah tersimpan ke dalam file data_laundry.txt dan sudah direkap ulang
+   - Seluruh data transaksi telah tersimpan ke dalam file data_laundry.txt beserta tanggal transaksinya dan sudah direkap ulang
    - Data dan total biaya transaksi baru sudah dihitung/ditampilkan.
 
 Kamus Data
+   // Konstanta Global
+   const MaksData = 999
+
    // Variabel Global
+   Type Ver: record <
+      Major  : integer
+      Minor  : integer
+      Patch  : integer
+      Status : string
+   >
+
+   Type Time: record <
+      Hari  : integer
+      Bulan : integer
+      Tahun : integer
+   >
+
    Type Data_Transaksi: record <
       ID       : string
       Nama     : string
@@ -24,77 +40,155 @@ Kamus Data
       Layanan  : string
       Berat    : real
       Biaya    : real
+      Waktu    : Time
    >
 
-   // Deklarasi modul
-      procedure Baca_Riwayat_Data (output T : array[1..100] of Transaksi, output n : integer, output valid : boolean)
+   // Deklarasi modul procedure
+      // Level 1
+      procedure Baca_Riwayat_Data (input VActual : Ver, output V : Ver, output T : array[1..MaksData] of Data_Transaksi, output n : integer, output valid : boolean)
       {Penanggung Jawab : Fairuz Khalil Azmi}
-      {Membaca data dari file data_laundry.txt
+      {Membaca versi data dan riwayat transaksi dari file data_laundry.txt
       I.S.: File data_laundry.txt belum dibaca, array T kosong.
-      F.S.: Data dari file termuat ke dalam array T, jumlah data (n) terisi, dan mengembalikan status valid
+      F.S.: Versi data terbaca ke V, data dari file termuat ke dalam array T, jumlah data (n) terisi, dan mengembalikan status valid
       }
 
-      procedure Input_Data (outout T : array[1..100] of Transaksi, outout n : integer)
+      procedure Tampilkan_Menu (input KondisiMemori : boolean)
+      {Penanggung Jawab : -}
+      {Menampilkan menu utama aplikasi
+      I.S.: Kondisi kapasitas memori sudah diketahui
+      F.S.: Menu utama tampil di layar, beserta keterangan jika kapasitas data sudah penuh
+      }
+
+      procedure Input_Data (input/output T : array[1..MaksData] of Data_Transaksi, input/output n : integer, output batal : boolean)
       {Penanggung Jawab : Fairuz Khalil Azmi}
-      {Menginput data baru dan memperbarui jumlah riwayat transaksi jumlah 
+      {Menginput data baru dan memperbarui jumlah riwayat transaksi
       I.S.: Array T berisi n data transaksi saat ini.
-      F.S.: Bertambah 1 data transaksi baru yang valid ke dalam array T dan n bertambah 1.
+      F.S.: Jika disimpan (Y), bertambah 1 data transaksi baru yang valid ke dalam array T dan n bertambah 1.
+            Jika dibatalkan (C), array T dan n tidak berubah dan batal bernilai true.
       }
 
-      procedure Simpan_Data (input T : array[1..100] of Transaksi, input n : integer)
+      procedure Simpan_Data (input T : array[1..MaksData] of Data_Transaksi, input n : integer, output status : boolean)
       {Penanggung Jawab : Adika Ramadhan Putra & Fairuz Khalil Azmi}
       {Menyimpan data baru ke dalam file data_laundry.txt
       I.S.: Array T berisi n buah data transaksi.
-      F.S.: Seluruh data dalam array T tertulis ke dalam file data_laundry.txt. Mengembalikan status true (1) jika berhasil atau false (0) jika gagal.
+      F.S.: Data transaksi terakhir (T[n]) tertulis ke dalam file data_laundry.txt. Mengembalikan status true jika berhasil atau false jika gagal.
       }
 
-      procedure Tampilkan_Riwayat (input T : array[1..100] of Transaksi, input n : integer)
+      procedure Menu_Cetak_Data (input T : array[1..MaksData] of Data_Transaksi, input n : integer)
       {Penanggung Jawab : Naufal Luthfi Abdillah & Fairuz Khalil Azmi}
-      {Menampikan Data ke layar berdasarkan pilihan filter
+      {Menampilkan menu pilihan data yang akan dicetak
       I.S.: T berisi n data transaksi, n boleh 0
-      F.S.: Ditampilkan seluruh transaksi, rekapitulasi, atau filter layanan ke layar.
+      F.S.: Ditampilkan seluruh transaksi, transaksi per layanan, rekapitulasi, atau laporan laba sesuai pilihan
       }
 
-      procedure Buat_File_data_laundry ();
+      procedure Menu_InfoApp (input VActual : Ver)
+      {Penanggung Jawab : -}
+      {Menampilkan informasi tentang aplikasi
+      I.S.: Versi aplikasi sudah diketahui
+      F.S.: Versi aplikasi dan daftar developer tampil di layar
+      }
+
+      // Level 2
+      procedure Buat_File_data_laundry (input VActual : Ver)
       {Penanggung Jawab : Fairuz Khalil Azmi}
       {Membuat File data_laundry.txt
       I.S.: File data_laundry.txt belum ada
-      F.S.: File data_laundry.txt sudah ada
+      F.S.: File data_laundry.txt sudah ada dan baris pertamanya berisi versi aplikasi
       }
 
-      procedure Tampilkan_Rekap (input T : array[1..100] of Transaksi, input n : integer)
+      procedure Tampilkan_JenisLayanan_Dan_Harga (input Berat : real)
+      {Penanggung Jawab : -}
+      {Menampilkan pilihan layanan beserta harganya untuk berat tertentu
+      I.S.: Berat cucian sudah diketahui
+      F.S.: Daftar layanan dan harga tampil di layar
+      }
+
+      procedure Bikin_ID (output id_hasil : string, input n : integer)
       {Penanggung Jawab : Fairuz Khalil Azmi}
-      {Merekap data 
+      {Membuat ID berdasarkan jumlah riwayat transaksi
+      I.S.: tersedia informasi jumlah riwayat transaksi
+      F.S.: ID sudah berhasil dibuat dengan format L001, L002, dst.
+      }
+
+      procedure Opsi_Data_Yang_Akan_Ditampilkan ()
+      {Penanggung Jawab : Naufal Luthfi Abdillah}
+      {Menampilkan pilihan menu cetak data
+      I.S.: -
+      F.S.: Pilihan menu cetak data tampil di layar
+      }
+
+      procedure Tampilkan_Semua (input T : array[1..MaksData] of Data_Transaksi, input n : integer)
+      {Penanggung Jawab : Naufal Luthfi Abdillah}
+      {Menampilkan seluruh transaksi ke layar
+      I.S.: T berisi n data transaksi
+      F.S.: Seluruh transaksi tampil di layar, data tidak berubah
+      }
+
+      procedure Tampilkan_Per_Layanan (input T : array[1..MaksData] of Data_Transaksi, input n : integer)
+      {Penanggung Jawab : Naufal Luthfi Abdillah & Fairuz Khalil Azmi}
+      {Menampilkan transaksi berdasarkan jenis layanan yang dipilih
+      I.S.: T berisi n data transaksi
+      F.S.: Transaksi dengan layanan yang dipilih beserta jumlahnya tampil di layar
+      }
+
+      procedure Tampilkan_Rekap (input T : array[1..MaksData] of Data_Transaksi, input n : integer)
+      {Penanggung Jawab : Fairuz Khalil Azmi}
+      {Merekap data
       I.S.: Array T berisi n data transaksi.
       F.S.: Layar muncul hasil rekap.
       }
 
+      procedure Tampilkan_Laporan_Laba (input T : array[1..MaksData] of Data_Transaksi, input n : integer)
+      {Penanggung Jawab : Adika Ramadhan Putra}
+      {Menampilkan laporan laba bersih
+      I.S.: Array T berisi n data transaksi
+      F.S.: Total pendapatan, total biaya operasional, dan laba bersih tampil di layar
+      }
+
+      // Level 3
+      procedure Tampilkan_Jenis_Layanan ()
+      {Penanggung Jawab : -}
+      {Menampilkan pilihan jenis layanan yang ingin dicetak
+      I.S.: -
+      F.S.: Pilihan jenis layanan tampil di layar
+      }
+
+   // Deklarasi modul function
+      // Level 2
+      function Cek_Input_Ganda (input T : array[1..MaksData] of Data_Transaksi, input n : integer, input Baru : Data_Transaksi) → integer
+      {Penanggung Jawab : Naufal Luthfi Abdillah}
+      {Memeriksa apakah transaksi yang sama sudah diinput pada hari yang sama
+      I.S.: Array T berisi n data transaksi dan data transaksi Baru sudah lengkap beserta tanggalnya
+      F.S.: Mengembalikan 1 jika ada transaksi dengan nama, telepon, layanan, berat, dan tanggal yang sama; 0 jika tidak ada
+      }
+
+      // Level 3
       function Biaya (input Jenis_layanan : integer, input Berat : real) → real
       {Penanggung Jawab : Fairuz Khalil Azmi}
       {Menghitung biaya berdasarkan jenis layanan
-      I.S.: Terdapat data mentah berat pakaian dan jenis layanan 
+      I.S.: Terdapat data mentah berat pakaian dan jenis layanan
       F.S.: Mengembalikan nilai biaya
       }
 
-      function Bikin_ID (input n : integer) → string
-      {Penanggung Jawab : Fairuz Khalil Azmi}
-      {Membuat ID berdasarkan jumlah riwayat transaksi
-      I.S.: tersedia informasi jumlah riwayat transaksi
-      F.S.: ID sudah berhasil dibuat
-      }
-
-      function SUM_data (input T : array[1..100] of Transaksi, input n : integer, input tipe : integer) → real
+      function SUM_data (input T : array[1..MaksData] of Data_Transaksi, input n : integer, input tipe : integer) → real
       {Penanggung Jawab : Fairuz Khalil Azmi}
       {Mentotalkan data berdasarkan tipe. 1 : Berat dan 2 : Pendapatan
       I.S.: Data Array T tersedia dan diketahui data apa yang akan dijumlahkan
       F.S.: Total sudah didapatkan
       }
 
-      function Jumlah_Diskon (input T : array[1..100] of Transaksi, input n : integer) → integer
-      {Penanggung Jawab : Fairuz Khalil Azmi}
+      function Jumlah_Diskon (input T : array[1..MaksData] of Data_Transaksi, input n : integer) → integer
+      {Penanggung Jawab : Naufal Luthfi Abdillah}
       {Menghitung Total pelanggan yang mendapatkan diskon
-      I.S.: tersedia data Array T dan jumlahnya 
+      I.S.: tersedia data Array T dan jumlahnya
       F.S.: Jumlah pelanggan yang mendapatkan diskon sudah diketahui
+      }
+
+      function Ambil_Waktu () → Time
+      {Penanggung Jawab : Naufal Luthfi Abdillah}
+      {Mengambil tanggal hari ini dari sistem komputer
+      I.S.: Tanggal transaksi belum diketahui
+      F.S.: Mengembalikan tanggal hari ini (hari, bulan, tahun)
       }
 
       function Biaya_Operasional_Per_Kg (input Layanan : string, input Berat : real) → real
@@ -104,72 +198,69 @@ Kamus Data
       F.S.: Mengembalikan nilai biaya operasional
       }
 
-      procedure Tampilkan_Laba (input T : array[1..100] of Data_Transaksi, input n : integer)
-      {Penanggung Jawab : Adika Ramadhan Putra}
-      {Menampilkan laporan laba bersih per layanan
-      I.S.: Array T berisi n data transaksi
-      F.S.: Pendapatan, biaya operasional, dan laba bersih per layanan tampil di layar
-      }
-
    // Variabel lokal pada program utama
-      Data           : array[1..999] of Data_Transaksi
+      AppVersion     : Ver       {Versi aplikasi saat ini: 1.0.0 Beta}
+      DataVersion    : Ver       {Versi data yang terbaca dari file}
+      Data           : array[1..MaksData] of Data_Transaksi
       Jumlah_Riwayat : integer   {Mencatat jumlah riwayat transaksi}
       pilihan        : integer
-      opsi_data      : integer
       status         : boolean
+      batal          : boolean
+      MemoriPenuh    : boolean
 
 Algoritma Program Utama
     begin
+      AppVersion ← <1, 0, 0, "Beta">
+      DataVersion ← <0, 0, 0, "">
       Jumlah_Riwayat ← 0
+      pilihan ← 0
       status ← .true.
-      Baca_Riwayat_Data (Data, Jumlah_Riwayat, status)
+      batal ← .false.
+
+      Baca_Riwayat_Data (AppVersion, DataVersion, Data, Jumlah_Riwayat, status)
 
       if status = .true. then
          repeat
-            write (layar) "=== MENU APLIKASI LAUNDRY ===\n"
-            write (layar) "1. Input Transaksi\n"
-            write (layar) "2. Cetak Data Laundry\n"
-            write (layar) "3. Laporan Laba Bersih\n"
-            write (layar) "4. Keluar\n"
-   
-            write (layar) "Pilih menu : "
-            read (keyboard) pilihan
-   
-            if pilihan = 1 then
-               Input_Data (Data, Jumlah_Riwayat)
-               Simpan_Data (Data, Jumlah_Riwayat)
-               if status = 0 then
-                  write (layar) "error: Gagal menympan data ke file data_laundry.txt\n"
-                  status ← 1
-               endif
-            
-            else if pilihan = 2 then
-               if Jumlah_Riwayat = 0 then
-                  write (layar) "Belum ada transaksi\n"
-               else
-                  repeat
-                     write (layar) "Pilih data yang ingin ditampilkan\n"
-                     write (layar) "1. Rekapitulasi\n"
-                     write (layar) "2. Riwayat Transaksi\n"
-      
-                     write (layar) "Pilihan : "
-                     read (keyboard) opsi_data
-   
-                     if opsi_data = 1 then
-                        Tampilkan_Rekap (Data, Jumlah_Riwayat)
-
-                     else if opsi_data = 2 then
-                        Tampilkan_Riwayat (Data, Jumlah_Riwayat)
-                  until opsi_data >= 1 AND opsi_data <= 2
-               endif
-
-            else if pilihan != 3 then
-               write (layar) "Opsi tersebut tidak tersedia\n"
+            if Jumlah_Riwayat < MaksData then
+               MemoriPenuh ← .false.
+            else
+               MemoriPenuh ← .true.
             endif
-   
-            write (layar) "tekan enter untuk kembali ke opsi menu utama"
-            read (keyboard)
-         until pilihan = 3
+
+            Tampilkan_Menu (MemoriPenuh)
+            write (layar) "Pilihan menu : "
+            read (keyboard) pilihan
+
+            if pilihan = 1 then
+               if MemoriPenuh = .false. then
+                  batal ← .false.
+                  Input_Data (Data, Jumlah_Riwayat, batal)
+                  if batal = .false. then
+                     Simpan_Data (Data, Jumlah_Riwayat, status)
+                     if status = .false. then
+                        write (layar) "error: Gagal menyimpan data ke file data_laundry.txt\n"
+                        status ← .true.
+                     endif
+                  endif
+               else
+                  write (layar) "Maaf, data_laundry.txt mencapai batas maksimal\n"
+               endif
+
+            else if pilihan = 2 then
+               Menu_Cetak_Data (Data, Jumlah_Riwayat)
+
+            else if pilihan = 3 then
+               Menu_InfoApp (AppVersion)
+
+            else if pilihan != 4 then
+               write (layar) "Mohon pilih opsi yang tersedia!\n"
+            endif
+
+            if pilihan != 4 then
+               write (layar) "Tekan enter untuk kembali ke opsi menu utama\n"
+               read (keyboard)
+            endif
+         until pilihan = 4
 
       else if status = .false. then
          write (layar) "Maaf, aplikasi mengalami kendala\n"
@@ -179,54 +270,85 @@ Algoritma Program Utama
     end
 
 Body Modul Baca_Riwayat_Data
-   procedure Baca_Riwayat_Data (output T : array[1..100] of Transaksi, output n : integer, output valid : boolean)
+   procedure Baca_Riwayat_Data (input VActual : Ver, output V : Ver, output T : array[1..MaksData] of Data_Transaksi, output n : integer, output valid : boolean)
    {Penanggung Jawab : Fairuz Khalil Azmi}
-   {Membaca data dari file data_laundry.txt
+   {Membaca versi data dan riwayat transaksi dari file data_laundry.txt
    I.S.: File data_laundry.txt belum dibaca, array T kosong.
-   F.S.: Data dari file termuat ke dalam array T, jumlah data (n) terisi, dan mengembalikan status valid
+   F.S.: Versi data terbaca ke V, data dari file termuat ke dalam array T, jumlah data (n) terisi, dan mengembalikan status valid
    }
 
    Kamus Data
-      temp    : Data_Transaksi
-      pilihan : character
+      temp       : Data_Transaksi
+      Baca_Valid : boolean    {true jika satu baris transaksi berhasil dibaca lengkap (9 data)}
 
    Algoritma
       begin
          n ← 0
-         valid ← true
-         pilihan ← '\0'
-         read (data_laundry.txt) temp
+         valid ← .true.
+         Baca_Valid ← .true.
 
+         open (data_laundry.txt)
          if {file tidak ada} then
-            write (layar) "error: Gagal membuka file data_laundry\n"
-            repeat
-               write (layar) "ingin membuat file data baru? (Y/N) : "
-               read (keyboard) pilihan
-               if pilihan != 'Y' AND pilihan != 'N'
-                  write (layar) "Hanya menerima jawaban Y (yes) atau N (no)\n"
-            until pilihan = 'Y' OR pilihan = 'N'
-               
-            if pilihan = 'Y' then
-               Buat_File_data_laundry ();
-            else if pilihan = 'N' then
-               valid = false
-            endif
+            write (layar) "File data_laundry.txt belum ada, membuat file baru...\n"
+            Buat_File_data_laundry (VActual)
 
          else if {file ada} then
-            while (NOT EOF(data_laundry.txt)) do
-               n ← n + 1 
-               T[n] ← temp
-               read (data_laundry.txt) temp
+            read (data_laundry.txt) V                          // Baris pertama: "Version : Major.Minor.Patch.Status"
+
+            while (n < MaksData) AND (Baca_Valid = .true.) do
+               read (data_laundry.txt) temp                    // ID|Nama|Telp|Layanan|Berat|Biaya|Hari-Bulan-Tahun
+               if {temp terbaca lengkap} then
+                  n ← n + 1
+                  T[n] ← temp
+               else
+                  Baca_Valid ← .false.
+               endif
             endwhile
+
+            if (Baca_Valid = .false.) AND (NOT EOF(data_laundry.txt)) then
+               valid ← .false.
+               write (layar) "Peringatan: Format data pada file rusak atau tidak sesuai pada transaksi ke-", n + 1, "!\n"
+            else if n >= MaksData then
+               if {masih ada data di file yang belum terbaca} then
+                  write (layar) "Peringatan: Kapasitas memori penuh, sebagian data di file tidak dimuat.\n"
+               endif
+            endif
+
+            close (data_laundry.txt)
          endif
       end procedure
 
+Body Modul Tampilkan_Menu
+   procedure Tampilkan_Menu (input KondisiMemori : boolean)
+   {Penanggung Jawab : -}
+   {Menampilkan menu utama aplikasi
+   I.S.: Kondisi kapasitas memori sudah diketahui
+   F.S.: Menu utama tampil di layar, beserta keterangan jika kapasitas data sudah penuh
+   }
+
+   Kamus Lokal
+      -
+
+   Algoritma
+      begin
+         write (layar) "=== MENU APLIKASI LAUNDRY ===\n"
+         if KondisiMemori = .true. then
+            write (layar) "1. Input Transaksi Maaf, kapasitas data_laundry.txt sudah penuh\n"
+         else
+            write (layar) "1. Input Transaksi\n"
+         endif
+         write (layar) "2. Cetak Data Laundry\n"
+         write (layar) "3. About\n"
+         write (layar) "4. Keluar\n"
+      end procedure
+
 Body Modul Input_Data
-   procedure Input_Data (outout T : array[1..100] of Transaksi, outout n : integer)
-   {Penanggung Jawab :}
-   {Menginput data baru dan memperbarui jumlah riwayat transaksi jumlah 
+   procedure Input_Data (input/output T : array[1..MaksData] of Data_Transaksi, input/output n : integer, output batal : boolean)
+   {Penanggung Jawab : Fairuz Khalil Azmi}
+   {Menginput data baru dan memperbarui jumlah riwayat transaksi
    I.S.: Array T berisi n data transaksi saat ini.
-   F.S.: Bertambah 1 data transaksi baru yang valid ke dalam array T dan n bertambah 1.
+   F.S.: Jika disimpan (Y), bertambah 1 data transaksi baru yang valid ke dalam array T dan n bertambah 1.
+         Jika dibatalkan (C), array T dan n tidak berubah dan batal bernilai true.
    }
 
    Kamus Data
@@ -237,148 +359,445 @@ Body Modul Input_Data
 
    Algoritma
       begin
+         Validasi ← '\0'
+
          repeat
+            Valid ← .false.
+            Validasi ← '\0'
+            temp.Nama ← ""                                             // dikosongkan agar nama diinput ulang
             write (layar) "Input...\n"
 
-            write (layar) "Nama Pelanggan     : "
-            read (keyboard) temp.Nama                                      // Nama
+            repeat
+               write (layar) "Nama Pelanggan     : "
+               read (keyboard) temp.Nama                               // Nama
+               if temp.Nama = "" then
+                  write (layar) "Nama harus diisi!\n"
+               endif
+            until temp.Nama != ""
 
             write (layar) "No. Telepon        : "
-            read (keyboard) temp.Telp                                      // Telp
+            read (keyboard) temp.Telp                                  // Telp
+            if temp.Telp = "" then
+               temp.Telp ← "-"
+            endif
 
             repeat
                write (layar) "Berat Laundry (kg) : "
-               read (keyboard) temp.Berat                                  // Berat
+               read (keyboard) temp.Berat                              // Berat
                if temp.Berat <= 0 then
-                  write (layar) "Berat harus lebih besar dari 0!\n"
+                  write (layar) "Berat harus lebih berat dari 0!\n"
                endif
             until temp.Berat > 0
 
             repeat
-               Valid ← false
-               write (layar) "Pilih Jenis Layanan...\n"
-               write (layar) "1. Cuci Kering\n"
-               write (layar) "2. Cuci Setrika\n"
-               write (layar) "3. Express\n"
-
+               Tampilkan_JenisLayanan_Dan_Harga (temp.Berat)
                write (layar) "Pilihan : "
-               read (keyboard) Layanan                                     // Layanan
+               read (keyboard) Layanan                                 // Layanan
 
                if Layanan >= 1 AND Layanan <= 3 then
-                  depend on (Jenis_layanan)
+                  depend on (Layanan)
                      1 : temp.Layanan ← "Cuci Kering"
                      2 : temp.Layanan ← "Cuci Setrika"
                      3 : temp.Layanan ← "Express"
                   enddepend
-                  temp.Biaya ← Biaya (Layanan, temp.Berat)                 // Biaya
-                  Valid ← true
+                  temp.Biaya ← Biaya (Layanan, temp.Berat)             // Biaya
+                  Valid ← .true.
                else
                   write (layar) "Layanan tidak tersedia, mohon pilih layanan yang tersedia\n"
                endif
-            until Valid = true
+            until Valid = .true.
             write (layar) "Total Biaya       : ", temp.Biaya, "\n"
 
-            temp.ID ← Bikin_ID (n)                                         // ID
+            Bikin_ID (temp.ID, n)                                      // ID
+            temp.Waktu ← Ambil_Waktu ()                                // Tanggal otomatis
             write (layar) "ID Transaksi      : ", temp.ID, "\n"
+            write (layar) "Tanggal           : ", temp.Waktu.Hari, "-", temp.Waktu.Bulan, "-", temp.Waktu.Tahun, "\n"
+
+            if Cek_Input_Ganda (T, n, temp) = 1 then
+               write (layar) "Peringatan: transaksi yang sama sudah diinput hari ini!\n"
+            endif
 
             repeat
-               write (layar) "Apakah input sudah sesuai? (Y/N) : "
+               write (layar) "Simpan transaksi ini? Y/N/C : "
                read (keyboard) Validasi
-               if Validasi != 'Y' AND Validasi != 'N'
-                  write (layar) "Hanya menerima jawaban Y (yes) atau N (no)\n"
-            until Validasi = 'Y' OR Validasi = 'N'
-         until Validasi = 'Y'
+               if Validasi != 'Y' AND Validasi != 'N' AND Validasi != 'C' then
+                  write (layar) "Hanya menerima jawaban Y (Yes), N (No), atau C (Cancel)\n"
+               endif
+            until Validasi = 'Y' OR Validasi = 'N' OR Validasi = 'C'
+         until Validasi = 'Y' OR Validasi = 'C'
 
-         T[n + 1] ← temp                                                       // Hasil Final disimpan ke Array baru
-         n ← n + 1
+         if Validasi = 'Y' then
+            T[n + 1] ← temp                                            // Hasil Final disimpan ke Array
+            n ← n + 1
+         else if Validasi = 'C' then
+            batal ← .true.
+         endif
       end procedure
 
 Body Modul Simpan_Data
-   procedure Simpan_Data (input T : array[1..100] of Data_Transaksi, input n : integer, output status : boolean)
+   procedure Simpan_Data (input T : array[1..MaksData] of Data_Transaksi, input n : integer, output status : boolean)
    {Penanggung Jawab : Adika Ramadhan Putra & Fairuz Khalil Azmi}
    {Menyimpan data baru ke dalam file data_laundry.txt
-   I.S. : Array T berisi n buah data transaksi 
-   F.S. : Seluruh data dalam array T tertulis ke dalam file data_laundry.txt. Mengembalikan status true (1) jika berhasil atau false (0) jika gagal.
+   I.S. : Array T berisi n buah data transaksi
+   F.S. : Data transaksi terakhir (T[n]) tertulis ke dalam file data_laundry.txt. Mengembalikan status true jika berhasil atau false jika gagal.
    }
 
-Kamus Data
-   i : integer
+   Kamus Lokal
+      -
 
-Algoritma
-   begin
-      append(data_laundry.txt)
-      if {file tidak ada} then
-         write (layar) "error: Gagal membuka file data_laundry.txt\n"
-         status ← .false.
-      else
-         write (data_laundry.txt) T[n].ID, "|", T[n].Nama, "|", T[n].Telp, "|", T[n].Layanan, "|", T[n].Berat, "|", T[n].Biaya
-         close(data_laundry.txt)
-         status ← .true.
-      endif
-   end procedure
+   Algoritma
+      begin
+         append (data_laundry.txt)
+         if {file gagal dibuka} then
+            write (layar) "error: Gagal membuka file data_laundry.txt\n"
+            status ← .false.
+         else
+            write (data_laundry.txt) T[n].ID, "|", T[n].Nama, "|", T[n].Telp, "|", T[n].Layanan, "|", T[n].Berat, "|", T[n].Biaya, "|", T[n].Waktu.Hari, "-", T[n].Waktu.Bulan, "-", T[n].Waktu.Tahun
+            close (data_laundry.txt)
+            status ← .true.
+         endif
+      end procedure
 
-Body Modul Tampilkan_Riwayat
-   procedure Tampilkan_Riwayat (input T : array[1..100] of Transaksi, input n : integer) -> 
+Body Modul Menu_Cetak_Data
+   procedure Menu_Cetak_Data (input T : array[1..MaksData] of Data_Transaksi, input n : integer)
    {Penanggung Jawab : Naufal Luthfi Abdillah & Fairuz Khalil Azmi}
-   {Menampikan Data ke layar
-   I.S. : T berisi n data transaksi, n boleh 0
-   F.S. : Seluruh transaksi tampil di layar, data tidak berubah
+   {Menampilkan menu pilihan data yang akan dicetak
+   I.S.: T berisi n data transaksi, n boleh 0
+   F.S.: Ditampilkan seluruh transaksi, transaksi per layanan, rekapitulasi, atau laporan laba sesuai pilihan
    }
 
-Kamus Lokal
-   i         : integer
-   Filter    : integer
+   Kamus Lokal
+      Opsi : integer
 
-Algoritma
-   begin
-      write (layar) "=== LAPORAN LAUNDRY ==="
-      write (layar) "ID    Nama             No. Telepon   Layanan       Berat  Biaya (Rp)"
-      for i ← 1 to n do
-         write (layar) T[i].id, T[i].nama, T[i].telepon, T[i].layanan, T[i].berat, T[i].biaya
-      endfor
-   end procedure
+   Algoritma
+      begin
+         Opsi ← 0
+         if n = 0 then
+            write (layar) "Belum ada transaksi\n"
+         else
+            repeat
+               Opsi_Data_Yang_Akan_Ditampilkan ()
+               write (layar) "Pilihan : "
+               read (keyboard) Opsi
+
+               if Opsi = 1 then
+                  Tampilkan_Semua (T, n)
+               else if Opsi = 2 then
+                  Tampilkan_Per_Layanan (T, n)
+               else if Opsi = 3 then
+                  Tampilkan_Rekap (T, n)
+               else if Opsi = 4 then
+                  Tampilkan_Laporan_Laba (T, n)
+               else if Opsi != 5 then
+                  write (layar) "Opsi tersebut tidak tersedia\n"
+               endif
+            until Opsi = 5
+         endif
+      end procedure
+
+Body Modul Menu_InfoApp
+   procedure Menu_InfoApp (input VActual : Ver)
+   {Penanggung Jawab : -}
+   {Menampilkan informasi tentang aplikasi
+   I.S.: Versi aplikasi sudah diketahui
+   F.S.: Versi aplikasi dan daftar developer tampil di layar
+   }
+
+   Kamus Lokal
+      -
+
+   Algoritma
+      begin
+         write (layar) "=== Tentang Aplikasi ===\n"
+         write (layar) "Program Kasir Laundry v", VActual.Major, ".", VActual.Minor, ".", VActual.Patch, " (", VActual.Status, ")\n"
+         write (layar) "Developer :\n"
+         write (layar) "1. Adika Ramadhan Putra\n"
+         write (layar) "2. Fairuz Khalil Azmi\n"
+         write (layar) "3. Naufal Luthfi Abdillah\n"
+         write (layar) "© 2026 - Kelompok aKU TeRBaIK oRAnG dIDuNIa\n"
+      end procedure
 
 Body Modul Buat_File_data_laundry
-   procedure Buat_File_data_laundry ();
+   procedure Buat_File_data_laundry (input VActual : Ver)
    {Penanggung Jawab : Fairuz Khalil Azmi}
    {Membuat File data_laundry.txt
    I.S.: File data_laundry.txt belum ada
-   F.S.: File data_laundry.txt sudah ada
+   F.S.: File data_laundry.txt sudah ada dan baris pertamanya berisi versi aplikasi
    }
 
-Kamus Lokal
-   -
+   Kamus Lokal
+      -
 
-Algoritma
-   begin
-      // Membuat file baru
-   end procedure
+   Algoritma
+      begin
+         rewrite (data_laundry.txt)                                    // Membuat file baru
+         if {file gagal dibuat} then
+            write (layar) "error: Gagal membuat file data_laundry\n"
+         else
+            write (data_laundry.txt) "Version : ", VActual.Major, ".", VActual.Minor, ".", VActual.Patch, ".", VActual.Status
+            close (data_laundry.txt)
+         endif
+      end procedure
+
+Body Modul Opsi_Data_Yang_Akan_Ditampilkan
+   procedure Opsi_Data_Yang_Akan_Ditampilkan ()
+   {Penanggung Jawab : Naufal Luthfi Abdillah}
+   {Menampilkan pilihan menu cetak data
+   I.S.: -
+   F.S.: Pilihan menu cetak data tampil di layar
+   }
+
+   Kamus Lokal
+      -
+
+   Algoritma
+      begin
+         write (layar) "=== CETAK DATA LAUNDRY ===\n"
+         write (layar) "1. Tampilkan Semua Transaksi\n"
+         write (layar) "2. Tampilkan Transaksi per Jenis Layanan\n"
+         write (layar) "3. Tampilkan Rekapitulasi\n"
+         write (layar) "4. Laporan Laba Bersih\n"
+         write (layar) "5. Kembali ke Menu Utama\n"
+      end procedure
+
+Body Modul Tampilkan_JenisLayanan_Dan_Harga
+   procedure Tampilkan_JenisLayanan_Dan_Harga (input Berat : real)
+   {Penanggung Jawab : -}
+   {Menampilkan pilihan layanan beserta harganya untuk berat tertentu
+   I.S.: Berat cucian sudah diketahui
+   F.S.: Daftar layanan dan harga tampil di layar
+   }
+
+   Kamus Lokal
+      -
+
+   Algoritma
+      begin
+         write (layar) "Pilih Jenis Layanan...\n"
+         write (layar) "1. Cuci Kering  : Rp ", Biaya (1, Berat), "\n"
+         write (layar) "2. Cuci Setrika : Rp ", Biaya (2, Berat), "\n"
+         write (layar) "3. Express      : Rp ", Biaya (3, Berat), "\n"
+      end procedure
+
+Body Modul Tampilkan_Semua
+   procedure Tampilkan_Semua (input T : array[1..MaksData] of Data_Transaksi, input n : integer)
+   {Penanggung Jawab : Naufal Luthfi Abdillah}
+   {Menampilkan seluruh transaksi ke layar
+   I.S.: T berisi n data transaksi
+   F.S.: Seluruh transaksi tampil di layar, data tidak berubah
+   }
+
+   Kamus Lokal
+      i : integer
+
+   Algoritma
+      begin
+         write (layar) "=== LAPORAN LAUNDRY ===\n"
+         write (layar) "ID    Nama    Nomor Telepon    Layanan    Berat    Biaya    Tanggal\n"
+         for i ← 1 to n do
+            write (layar) T[i].ID, T[i].Nama, T[i].Telp, T[i].Layanan, T[i].Berat, " kg Rp ", T[i].Biaya, T[i].Waktu.Hari, "-", T[i].Waktu.Bulan, "-", T[i].Waktu.Tahun, "\n"
+         endfor
+         write (layar) "Tekan enter untuk kembali\n"
+         read (keyboard)
+      end procedure
+
+Body Modul Tampilkan_Per_Layanan
+   procedure Tampilkan_Per_Layanan (input T : array[1..MaksData] of Data_Transaksi, input n : integer)
+   {Penanggung Jawab : Naufal Luthfi Abdillah & Fairuz Khalil Azmi}
+   {Menampilkan transaksi berdasarkan jenis layanan yang dipilih
+   I.S.: T berisi n data transaksi
+   F.S.: Transaksi dengan layanan yang dipilih beserta jumlahnya tampil di layar
+   }
+
+   Kamus Lokal
+      Layanan          : integer
+      i                : integer
+      Jumlah_Ditemukan : integer
+      Nama_Layanan     : string
+
+   Algoritma
+      begin
+         Layanan ← 0
+         Jumlah_Ditemukan ← 0
+
+         repeat
+            Tampilkan_Jenis_Layanan ()
+            write (layar) "Pilihan : "
+            read (keyboard) Layanan
+            if Layanan < 1 OR Layanan > 3 then
+               write (layar) "Layanan tidak tersedia, mohon pilih layanan yang tersedia\n"
+            endif
+         until Layanan >= 1 AND Layanan <= 3
+
+         depend on (Layanan)
+            1 : Nama_Layanan ← "Cuci Kering"
+            2 : Nama_Layanan ← "Cuci Setrika"
+            3 : Nama_Layanan ← "Express"
+         enddepend
+
+         write (layar) "=== TRANSAKSI LAYANAN ", Nama_Layanan, " ===\n"
+         write (layar) "ID    Nama    Nomor Telepon    Layanan    Berat    Biaya    Tanggal\n"
+         for i ← 1 to n do
+            if T[i].Layanan = Nama_Layanan then
+               write (layar) T[i].ID, T[i].Nama, T[i].Telp, T[i].Layanan, T[i].Berat, " kg Rp ", T[i].Biaya, T[i].Waktu.Hari, "-", T[i].Waktu.Bulan, "-", T[i].Waktu.Tahun, "\n"
+               Jumlah_Ditemukan ← Jumlah_Ditemukan + 1
+            endif
+         endfor
+
+         if Jumlah_Ditemukan = 0 then
+            write (layar) "Belum ada transaksi untuk layanan ", Nama_Layanan, "\n"
+         endif
+         write (layar) "Jumlah transaksi ", Nama_Layanan, " = ", Jumlah_Ditemukan, "\n"
+      end procedure
 
 Body Modul Tampilkan_Rekap
-   procedure Tampilkan_Rekap (input T : array[1..100] of Transaksi, input n : integer)
+   procedure Tampilkan_Rekap (input T : array[1..MaksData] of Data_Transaksi, input n : integer)
    {Penanggung Jawab : Fairuz Khalil Azmi}
-   {Merekap data 
+   {Merekap data
    I.S.: Array T berisi n data transaksi.
    F.S.: Layar muncul hasil rekap.
    }
 
-Kamus lokal
-   -
+   Kamus Lokal
+      -
 
-Algoritma
-   begin
-      write (layar) "=== REKAPITULASI ==="
-      write (layar) "Jumlah Transaksi   : ", n
-      write (layar) "Total Berat Cucian : ", SUM_data (T, n, 1), " kg"
-      write (layar) "Transaksi Diskon   : ", Jumlah_Diskon (T, n), " Pelanggan"
-      write (layar) "Total Pendapatan   : Rp ", SUM_data (T, n, 2)
-   end procedure
+   Algoritma
+      begin
+         write (layar) "=== REKAPITULASI ===\n"
+         write (layar) "Jumlah Transaksi   : ", n, "\n"
+         write (layar) "Total Berat Cucian : ", SUM_data (T, n, 1), " kg\n"
+         write (layar) "Transaksi Diskon   : ", Jumlah_Diskon (T, n), " Pelanggan\n"
+         write (layar) "Total Pendapatan   : Rp ", SUM_data (T, n, 2), "\n"
+         write (layar) "Tekan enter untuk kembali\n"
+         read (keyboard)
+      end procedure
+
+Body Modul Tampilkan_Jenis_Layanan
+   procedure Tampilkan_Jenis_Layanan ()
+   {Penanggung Jawab : -}
+   {Menampilkan pilihan jenis layanan yang ingin dicetak
+   I.S.: -
+   F.S.: Pilihan jenis layanan tampil di layar
+   }
+
+   Kamus Lokal
+      -
+
+   Algoritma
+      begin
+         write (layar) "=== Pilih Jenis Layanan Yang Ingin Dicetak ===\n"
+         write (layar) " 1. Cuci Kering\n"
+         write (layar) " 2. Cuci Setrika\n"
+         write (layar) " 3. Express\n"
+      end procedure
+
+Body Modul Tampilkan_Laporan_Laba
+   procedure Tampilkan_Laporan_Laba (input T : array[1..MaksData] of Data_Transaksi, input n : integer)
+   {Penanggung Jawab : Adika Ramadhan Putra}
+   {Menampilkan laporan laba bersih
+   I.S.: Array T berisi n data transaksi
+   F.S.: Total pendapatan, total biaya operasional, dan laba bersih tampil di layar
+   }
+
+   Kamus Lokal
+      i                 : integer
+      Operasional       : real
+      Laba              : real
+      Total_Pendapatan  : real
+      Total_Operasional : real
+      Total_Laba        : real
+
+   Algoritma
+      begin
+         Total_Pendapatan ← 0
+         Total_Operasional ← 0
+         Total_Laba ← 0
+
+         for i ← 1 to n do
+            Operasional ← Biaya_Operasional_Per_Kg (T[i].Layanan, T[i].Berat)
+            Laba ← T[i].Biaya - Operasional
+            Total_Pendapatan ← Total_Pendapatan + T[i].Biaya
+            Total_Operasional ← Total_Operasional + Operasional
+            Total_Laba ← Total_Laba + Laba
+         endfor
+
+         write (layar) "=== LAPORAN LABA BERSIH ===\n"
+         write (layar) "Total Pendapatan   : Rp ", Total_Pendapatan, "\n"
+         write (layar) "Total Operasional  : Rp ", Total_Operasional, "\n"
+         write (layar) "Laba Bersih        : Rp ", Total_Laba, "\n"
+         write (layar) "tekan enter untuk kembali\n"
+         read (keyboard)
+      end procedure
+
+Body Modul Bikin_ID
+   procedure Bikin_ID (output id_hasil : string, input n : integer)
+   {Penanggung Jawab : Fairuz Khalil Azmi}
+   {Membuat ID berdasarkan jumlah riwayat transaksi
+   I.S.: tersedia informasi jumlah riwayat transaksi
+   F.S.: ID sudah berhasil dibuat dengan format L001, L002, dst.
+   }
+
+   Kamus Lokal
+      -
+
+   Algoritma
+      begin
+         id_hasil ← "L" + {n + 1 ditulis 3 digit dengan nol di depan}    // contoh: n = 4 → "L005"
+      end procedure
+
+Body Modul Ambil_Waktu
+   function Ambil_Waktu () → Time
+   {Penanggung Jawab : Naufal Luthfi Abdillah}
+   {Mengambil tanggal hari ini dari sistem komputer
+   I.S.: Tanggal transaksi belum diketahui
+   F.S.: Mengembalikan tanggal hari ini (hari, bulan, tahun)
+   }
+
+   Kamus Data
+      Hasil : Time
+
+   Algoritma
+      begin
+         // Tanggal diambil otomatis dari jam sistem komputer
+         Hasil.Hari  ← {tanggal hari ini}
+         Hasil.Bulan ← {bulan hari ini}
+         Hasil.Tahun ← {tahun hari ini}
+
+         → Hasil
+      end function
+
+Body Modul Cek_Input_Ganda
+   function Cek_Input_Ganda (input T : array[1..MaksData] of Data_Transaksi, input n : integer, input Baru : Data_Transaksi) → integer
+   {Penanggung Jawab : Naufal Luthfi Abdillah}
+   {Memeriksa apakah transaksi yang sama sudah diinput pada hari yang sama
+   I.S.: Array T berisi n data transaksi dan data transaksi Baru sudah lengkap beserta tanggalnya
+   F.S.: Mengembalikan 1 jika ada transaksi dengan nama, telepon, layanan, berat, dan tanggal yang sama; 0 jika tidak ada
+   }
+
+   Kamus Data
+      i     : integer
+      hasil : integer
+
+   Algoritma
+      begin
+         hasil ← 0
+
+         for i ← 1 to n do
+            if T[i].Nama = Baru.Nama AND T[i].Telp = Baru.Telp AND T[i].Layanan = Baru.Layanan AND
+               T[i].Berat = Baru.Berat AND T[i].Waktu.Hari = Baru.Waktu.Hari AND
+               T[i].Waktu.Bulan = Baru.Waktu.Bulan AND T[i].Waktu.Tahun = Baru.Waktu.Tahun then
+               hasil ← 1
+            endif
+         endfor
+
+         → hasil
+      end function
 
 Body Modul Biaya
    function Biaya (input Jenis_layanan : integer, input Berat : real) → real
    {Penanggung Jawab : Fairuz Khalil Azmi}
    {Menghitung biaya berdasarkan jenis layanan
-   I.S.: Terdapat data mentah berat pakaian dan jenis layanan 
+   I.S.: Terdapat data mentah berat pakaian dan jenis layanan
    F.S.: Mengembalikan nilai biaya
    }
 
@@ -388,6 +807,7 @@ Body Modul Biaya
 
    Algoritma
       begin
+         Tarif ← 0
          depend on (Jenis_layanan)
             1 : Tarif ← 5000           // Cuci Kering
             2 : Tarif ← 7000           // Cuci Setrika
@@ -396,32 +816,15 @@ Body Modul Biaya
 
          Hasil ← Berat * Tarif
 
-         if Berat > 5 then             // Diskon
+         if Berat > 5 then             // Diskon 10%
             Hasil ← Hasil - (Hasil * 10)/100
          endif
 
          → Hasil
       end function
 
-Body Modul Bikin_ID
-   function Bikin_ID (input n : integer) → string
-   {Penanggung Jawab : Fairuz Khalil Azmi}
-   {Membuat ID berdasarkan jumlah riwayat transaksi
-   I.S.: tersedia informasi jumlah riwayat transaksi
-   F.S.: ID sudah berhasil dibuat
-   }
-
-   Kamus Data
-      Hasil : character
-
-   Algoritma
-      begin
-         // Proses membuat ID
-         → Hasil
-      end function
-
 Body Modul SUM_data
-   function SUM_data (input T : array[1..100] of Transaksi, input n : integer, input tipe : integer) → real
+   function SUM_data (input T : array[1..MaksData] of Data_Transaksi, input n : integer, input tipe : integer) → real
    {Penanggung Jawab : Fairuz Khalil Azmi}
    {Mentotalkan data berdasarkan tipe. 1 : Berat dan 2 : Pendapatan
    I.S.: Data Array T tersedia dan diketahui data apa yang akan dijumlahkan
@@ -446,11 +849,11 @@ Body Modul SUM_data
          → Hasil
       end function
 
-Body Jumlah_Diskon
-   function Jumlah_Diskon (input T : array[1..100] of Transaksi, input n : integer) → integer
-   {Penanggung Jawab : Fairuz Khalil Azmi}
+Body Modul Jumlah_Diskon
+   function Jumlah_Diskon (input T : array[1..MaksData] of Data_Transaksi, input n : integer) → integer
+   {Penanggung Jawab : Naufal Luthfi Abdillah}
    {Menghitung Total pelanggan yang mendapatkan diskon
-   I.S.: tersedia data Array T dan jumlahnya 
+   I.S.: tersedia data Array T dan jumlahnya
    F.S.: Jumlah pelanggan yang mendapatkan diskon sudah diketahui
    }
 
@@ -460,10 +863,10 @@ Body Jumlah_Diskon
 
    Algoritma
       begin
-         Hasil = 0
-         for i ← 1 to n
-            if T[i]. Berat > 5 then
-               Hasil = Hasil + 1
+         Hasil ← 0
+         for i ← 1 to n do
+            if T[i].Berat > 5 then
+               Hasil ← Hasil + 1
             endif
          endfor
 
@@ -478,64 +881,17 @@ Body Modul Biaya_Operasional_Per_Kg
    F.S.: Mengembalikan nilai biaya operasional
    }
 
-Kamus Data
-   Tarif_Ops : real
-
-Algoritma
-   begin
-      Tarif_Ops ← 0
-      depend on (Layanan)
-         "Cuci Kering"    : Tarif_Ops ← 2000
-         "Cuci Setrika"   : Tarif_Ops ← 3000
-         "Express"        : Tarif_Ops ← 4500
-      end depend
-
-      → Berat * Tarif_Ops
-   end function
-
-Body Modul Tampilkan Laba
-   procedure Tampilkan_Laba (input T : array[1..100] of Data_Transaksi, input n : integer)
-   {Penanggung Jawab : Adika Ramadhan Putra}
-   {Menampilkan laporan laba bersih per layanan
-   I.S.: Array T berisi n data transaksi
-   F.S.: Pendapatan, biaya operasional, dan laba bersih per layanan tampil di layar
-   }
-
    Kamus Data
-      Nama_Layanan : array[1..3] of string
-      Pendapatan   : array[1..3] of real
-      Operasional  : array[1..3] of real
-      Total_Laba   : real
-      i, j         : integer
- 
-Algoritma
+      Tarif_Ops : real
+
+   Algoritma
       begin
-         Nama_Layanan[1] ← "Cuci Kering"
-         Nama_Layanan[2] ← "Cuci Setrika"
-         Nama_Layanan[3] ← "Express"
-         Total_Laba ← 0
+         Tarif_Ops ← 0
+         depend on (Layanan)
+            "Cuci Kering"    : Tarif_Ops ← 2000
+            "Cuci Setrika"   : Tarif_Ops ← 3000
+            "Express"        : Tarif_Ops ← 4500
+         enddepend
 
-         for j ← 1 to 3 do
-            Pendapatan[j] ← 0
-            Operasional[j] ← 0
-         endfor
-
-         for i ← 1 to n do
-            for j ← 1 to 3 do
-               if T[i].Layanan = Nama_Layanan[j] then
-                  Pendapatan[j] ← Pendapatan[j] + T[i].Biaya
-                  Operasional[j] ← Operasional[j] + Biaya_Operasional (T[i].Layanan, T[i].Berat)
-               endif
-            endfor
-         endfor
-
-         write (layar) "=== LAPORAN LABA BERSIH PER LAYANAN ===\n"
-         for j ← 1 to 3 do
-            write (layar) "Layanan           : ", Nama_Layanan[j], "\n"
-            write (layar) "Pendapatan        : Rp ", Pendapatan[j], "\n"
-            write (layar) "Biaya Operasional : Rp ", Operasional[j], "\n"
-            write (layar) "Laba Bersih       : Rp ", Pendapatan[j] - Operasional[j], "\n\n"
-            Total_Laba ← Total_Laba + Pendapatan[j] - Operasional[j]
-         endfor
-         write (layar) "Total Laba Bersih : Rp ", Total_Laba, "\n"
-      end procedure
+         → Berat * Tarif_Ops
+      end function
