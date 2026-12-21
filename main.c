@@ -2,6 +2,7 @@
 #include <string.h>
 #include <time.h>
 #include <ctype.h>
+#include <stdlib.h>
 
 // Variabel GLobal
 #define MaksData 999
@@ -95,6 +96,7 @@ int main(){
             printf ("Pilihan menu : ");
             scanf ("%d", &pilihan);
             while (getchar() != '\n');
+            system("cls");
 
             if (pilihan == 1) {
                 if (!MemoriPenuh) {
@@ -121,12 +123,14 @@ int main(){
             if (pilihan != 4){
                 printf ("Tekan enter untuk kembali ke opsi menu utama\n");
                 while (getchar() != '\n');
+                system("cls");
             }
         }
     } else if (!status) {
         printf ("Maaf, aplikasi mengalami kendala\n");
         printf ("tekan enter untuk keluar\n");
         while (getchar() != '\n');
+        system("cls");
         return 1;
     }
 
