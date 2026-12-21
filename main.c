@@ -186,6 +186,7 @@ void Input_Data (Data_Transaksi T[], int *n, int *batal) {
     while (Validasi != 'Y' && Validasi != 'C') {
         Valid = 0;
         Validasi = 0;
+        temp.Nama[0] = 0;
         printf ("Input...\n");
 
         while (temp.Nama[0] == 0) {
