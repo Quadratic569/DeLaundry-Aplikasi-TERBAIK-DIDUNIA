@@ -561,9 +561,16 @@ int Jumlah_Diskon (Data_Transaksi T[], int n) {
 int Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru){
     int i;
     int hasil = 0;
+    float selisih;
 
     for(i = 0; i < n; i++){
-        if(strcmp (T[i].Nama, Baru.Nama) == 0 && strcmp (T[i].Telp, Baru.Telp) == 0 && strcmp (T[i].Layanan, Baru.Layanan) == 0 && T[i].Berat == Baru.Berat && T[i].Waktu.Hari == Baru.Waktu.Hari 
+        selisih = T[i].Berat - Baru.Berat;
+
+        if (selisih < 0) {
+            selisih = selisih * -1;
+        }
+        
+        if(strcmp (T[i].Nama, Baru.Nama) == 0 && strcmp (T[i].Telp, Baru.Telp) == 0 && strcmp (T[i].Layanan, Baru.Layanan) == 0 && selisih < 0.001 && T[i].Berat == Baru.Berat && T[i].Waktu.Hari == Baru.Waktu.Hari 
             && T[i].Waktu.Bulan == Baru.Waktu.Bulan &&
             T[i].Waktu.Tahun == Baru.Waktu.Tahun){
                 hasil = 1;
