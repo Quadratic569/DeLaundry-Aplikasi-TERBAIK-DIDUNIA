@@ -94,7 +94,9 @@ int main(){
             Tampilkan_Menu(&MemoriPenuh);
             Tampilkan_Tanggal();
             printf ("Pilihan menu : ");
-            scanf ("%d", &pilihan);
+            if (scanf ("%d", &pilihan) != 1) {
+            pilihan = 0;
+            }
             while (getchar() != '\n');
             system("cls");
 
