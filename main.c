@@ -37,6 +37,7 @@ typedef struct {
     void Simpan_Data (Data_Transaksi T[], int *n, int *status);
     void Menu_Cetak_Data (Data_Transaksi T[], int *n);
     void Menu_InfoApp (Ver *VActual);
+    void Tampilkan_Tanggal(void);
 
     // Level 2
     void Buat_File_data_laundry (Ver *VActual);
@@ -90,6 +91,7 @@ int main(){
             }
             
             Tampilkan_Menu(&MemoriPenuh);
+            Tampilkan_Tanggal(void);
             printf ("Pilihan menu : ");
             scanf ("%d", &pilihan);
             while (getchar() != '\n');
@@ -474,6 +476,11 @@ void Tampilkan_Laporan_Laba (Data_Transaksi T[], int n){
     printf ("---------------------------------------------------------------\n");
     printf ("tekan enter untuk kembali\n");
     while (getchar() != '\n');
+}
+
+void Tampilkan_Tanggal (void){
+    Time t = Ambil_Waktu();
+    printf("Tanggal: %02d-%02d-%04d\n", t.Hari, t.Bulan, t.Tahun);
 }
 
 // BODY MODUL FUNCTION
