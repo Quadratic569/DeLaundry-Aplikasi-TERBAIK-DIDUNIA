@@ -53,7 +53,7 @@ Kamus Data
       }
 
       procedure Tampilkan_Menu (input KondisiMemori : boolean)
-      {Penanggung Jawab : -}
+      {Penanggung Jawab : Naufal Luthfi Abdillah}
       {Menampilkan menu utama aplikasi
       I.S.: Kondisi kapasitas memori sudah diketahui
       F.S.: Menu utama tampil di layar, beserta keterangan jika kapasitas data sudah penuh
@@ -82,7 +82,7 @@ Kamus Data
       }
 
       procedure Menu_InfoApp (input VActual : Ver)
-      {Penanggung Jawab : -}
+      {Penanggung Jawab : Fairuz Khalil Azmi}
       {Menampilkan informasi tentang aplikasi
       I.S.: Versi aplikasi sudah diketahui
       F.S.: Versi aplikasi dan daftar developer tampil di layar
@@ -147,7 +147,7 @@ Kamus Data
 
       // Level 3
       procedure Tampilkan_Jenis_Layanan ()
-      {Penanggung Jawab : -}
+      {Penanggung Jawab : Adika Ramadhan Putra}
       {Menampilkan pilihan jenis layanan yang ingin dicetak
       I.S.: -
       F.S.: Pilihan jenis layanan tampil di layar
@@ -320,7 +320,7 @@ Body Modul Baca_Riwayat_Data
 
 Body Modul Tampilkan_Menu
    procedure Tampilkan_Menu (input KondisiMemori : boolean)
-   {Penanggung Jawab : -}
+   {Penanggung Jawab : Naufal Luthfi Abdillah}
    {Menampilkan menu utama aplikasi
    I.S.: Kondisi kapasitas memori sudah diketahui
    F.S.: Menu utama tampil di layar, beserta keterangan jika kapasitas data sudah penuh
@@ -497,7 +497,7 @@ Body Modul Menu_Cetak_Data
 
 Body Modul Menu_InfoApp
    procedure Menu_InfoApp (input VActual : Ver)
-   {Penanggung Jawab : -}
+   {Penanggung Jawab : Fairuz Khalil Azmi}
    {Menampilkan informasi tentang aplikasi
    I.S.: Versi aplikasi sudah diketahui
    F.S.: Versi aplikasi dan daftar developer tampil di layar
@@ -562,7 +562,7 @@ Body Modul Opsi_Data_Yang_Akan_Ditampilkan
 
 Body Modul Tampilkan_JenisLayanan_Dan_Harga
    procedure Tampilkan_JenisLayanan_Dan_Harga (input Berat : real)
-   {Penanggung Jawab : -}
+   {Penanggung Jawab : Fairuz Khalil Azmi}
    {Menampilkan pilihan layanan beserta harganya untuk berat tertentu
    I.S.: Berat cucian sudah diketahui
    F.S.: Daftar layanan dan harga tampil di layar
@@ -674,7 +674,7 @@ Body Modul Tampilkan_Rekap
 
 Body Modul Tampilkan_Jenis_Layanan
    procedure Tampilkan_Jenis_Layanan ()
-   {Penanggung Jawab : -}
+   {Penanggung Jawab : Adika Ramdhan Putra}
    {Menampilkan pilihan jenis layanan yang ingin dicetak
    I.S.: -
    F.S.: Pilihan jenis layanan tampil di layar
