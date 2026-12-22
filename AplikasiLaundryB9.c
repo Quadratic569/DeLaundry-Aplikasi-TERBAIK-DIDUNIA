@@ -161,7 +161,7 @@ void Baca_Riwayat_Data (Ver *VActual, Ver *V, Data_Transaksi T[], int *n, int *v
             (*n)++;
         }
 
-        if ((PemeriksaanScanFile != 9 && !feof(file)) || PemeriksaanScanFile != 9) {
+        if (PemeriksaanScanFile != 9 && PemeriksaanScanFile != EOF) {
             *valid = 0;
             printf ("Peringatan: Format data pada file rusak atau tidak sesuai pada transaksi ke-%d!\n", *n + 1);
         } else if (*n >= MaksData) {
@@ -572,9 +572,9 @@ int Cek_Input_Ganda (Data_Transaksi T[], int n, Data_Transaksi Baru){
             selisih = selisih * -1;
         }
         
-        if(strcmp (T[i].Nama, Baru.Nama) == 0 && strcmp (T[i].Telp, Baru.Telp) == 0 && strcmp (T[i].Layanan, Baru.Layanan) == 0 && selisih < 0.001 && T[i].Waktu.Hari == Baru.Waktu.Hari){
-                hasil = 1;
-            }
+        if(strcmp (T[i].Nama, Baru.Nama) == 0 && strcmp (T[i].Telp, Baru.Telp) == 0 && strcmp (T[i].Layanan, Baru.Layanan) == 0 && selisih < 0.001 && T[i].Waktu.Hari == Baru.Waktu.Hari && T[i].Waktu.Bulan == Baru.Waktu.Bulan && T[i].Waktu.Tahun == Baru.Waktu.Tahun){
+            hasil = 1;
+        }
     }
     return hasil;
 }
